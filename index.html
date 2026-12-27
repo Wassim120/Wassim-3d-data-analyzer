@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>WASSIM 3D Data Analyzer — GEN 5</title>
+<style>
+:root{--bg1:#0b1e4d;--bg2:#040a1c;--bg3:#01030a;--cyan:#00f2fe;--blue:#3b82f6;--purple:#a855f7;--green:#00ff88;--pink:#ff2a85;--yellow:#facc15;--red:#ff3b5c;--orange:#ff9f43;--glass:rgba(12,28,66,.62);--border:rgba(0,242,254,.28);--txt:#eaf4ff;--muted:#8fb3d9;--card1:rgba(13,32,74,.78);--card2:rgba(6,16,42,.85);--input:rgba(4,12,32,.88);--shadow:0 0 18px rgba(0,242,254,.14);--kp1:linear-gradient(135deg,#7c3aed,#a855f7);--kp2:linear-gradient(135deg,#0072ff,#3b82f6);--kp3:linear-gradient(135deg,#059669,#10b981);--kp4:linear-gradient(135deg,#ea580c,#f97316)}
+html[data-theme="light"]{--bg1:#e8f0fe;--bg2:#f5f8ff;--bg3:#fff;--cyan:#0072ff;--blue:#2563eb;--purple:#7c3aed;--green:#059669;--pink:#db2777;--yellow:#d97706;--red:#dc2626;--orange:#ea580c;--glass:rgba(255,255,255,.9);--border:rgba(0,114,255,.3);--txt:#0b1b3a;--muted:#4b6285;--card1:rgba(255,255,255,.95);--card2:rgba(240,246,255,.95);--input:rgba(255,255,255,.97);--shadow:0 0 18px rgba(0,114,255,.15)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{background:radial-gradient(circle at 15% 0%,var(--bg1) 0%,var(--bg2) 45%,var(--bg3) 100%);color:var(--txt);min-height:100vh;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+
+.app{display:flex;min-height:100vh;position:relative}
+.side{width:228px;background:linear-gradient(180deg,rgba(8,16,36,.96),rgba(4,10,28,.98));border-inline-end:1px solid var(--border);padding:12px 10px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0;backdrop-filter:blur(10px)}
+.brand{display:flex;flex-direction:column;line-height:1.1;padding:4px 6px 12px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.logo-3d{font-size:19px;font-weight:900;letter-spacing:.4px;background:linear-gradient(180deg,var(--txt) 10%,var(--cyan) 55%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(168,85,247,.55))}
+.logo-sub{font-size:8.5px;font-weight:800;letter-spacing:2px;color:var(--cyan);margin-top:2px}
+.logo-dev{font-size:8.5px;color:var(--muted);letter-spacing:.4px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:10px;padding:10px 11px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:9px;text-align:start;transition:.2s;width:100%;font-family:inherit}
+nav button .ico{font-size:15px;width:18px;text-align:center}
+nav button.active,nav button:hover{color:#fff;background:linear-gradient(90deg,rgba(0,242,254,.22),rgba(168,85,247,.18));border-color:rgba(0,242,254,.5);box-shadow:0 0 12px rgba(0,242,254,.32)}
+.main{flex:1;min-width:0;padding:10px 12px 90px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,var(--glass),var(--card2));border:1px solid var(--border);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);backdrop-filter:blur(14px);margin-bottom:12px;flex-wrap:wrap}
+.h-title{font-size:19px;font-weight:900;line-height:1.15}
+.h-title small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.3px;margin-top:3px}
+.h-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--green);border:1px solid rgba(0,255,136,.45);background:rgba(0,255,136,.08);padding:6px 10px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hbtn{background:rgba(0,242,254,.1);border:1px solid var(--border);color:var(--cyan);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit}
+.hbtn:hover{background:rgba(0,242,254,.22)}
+.burger{display:none;background:rgba(0,242,254,.1);border:1px solid var(--border);color:var(--cyan);border-radius:10px;padding:7px 10px;font-size:16px;font-weight:800;cursor:pointer}
+
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:10px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+.card{background:linear-gradient(145deg,var(--card1),var(--card2));border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);opacity:.7}
+.title{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.title span{color:var(--cyan)}
+
+.kpi{border-radius:16px;padding:14px;position:relative;overflow:hidden;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.25)}
+.kpi .ic{font-size:20px;opacity:.95}
+.kpi .lbl{font-size:11px;opacity:.9;font-weight:700;margin-top:4px}
+.kpi .val{font-size:24px;font-weight:900;margin:4px 0;letter-spacing:.3px}
+.kpi .chg{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:999px}
+.kpi.k1{background:var(--kp1)}
+.kpi.k2{background:var(--kp2)}
+.kpi.k3{background:var(--kp3)}
+.kpi.k4{background:var(--kp4)}
+
+.c-cyan{color:var(--cyan)}.c-green{color:var(--green)}.c-purple{color:var(--purple)}
+.c-pink{color:var(--pink)}.c-yellow{color:var(--yellow)}.c-red{color:var(--red)}.c-blue{color:var(--blue)}.c-orange{color:var(--orange)}
+
+input,select,textarea{width:100%;background:var(--input);border:1px solid var(--border);color:var(--txt);border-radius:10px;padding:9px 10px;font-size:13px;outline:none;margin-top:4px;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 10px rgba(0,242,254,.2)}
+label{font-size:11px;color:var(--muted);font-weight:700;display:block;margin-top:8px}
+.btn{background:linear-gradient(135deg,rgba(0,242,254,.25),rgba(168,85,247,.28));border:1px solid rgba(0,242,254,.55);color:var(--txt);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{box-shadow:0 0 22px rgba(0,242,254,.55);transform:translateY(-1px)}
+.btn.green{background:linear-gradient(135deg,rgba(0,255,136,.25),rgba(0,242,254,.2));border-color:rgba(0,255,136,.6)}
+.btn.pink{background:linear-gradient(135deg,rgba(255,42,133,.25),rgba(168,85,247,.25));border-color:rgba(255,42,133,.6)}
+.btn.small{padding:6px 9px;font-size:11px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:120px}
+
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid rgba(0,242,254,.12)}
+th{color:var(--cyan);font-size:11px;background:rgba(0,242,254,.06)}
+tr:hover td{background:rgba(0,242,254,.04)}
+.tag{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;display:inline-block}
+.tag.ok{background:rgba(0,255,136,.15);color:var(--green);border:1px solid rgba(0,255,136,.4)}
+.tag.bad{background:rgba(255,59,92,.15);color:var(--red);border:1px solid rgba(255,59,92,.4)}
+.tag.warn{background:rgba(250,204,21,.15);color:var(--yellow);border:1px solid rgba(250,204,21,.4)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:rgba(0,242,254,.08);border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.active{background:linear-gradient(180deg,rgba(0,242,254,.3),rgba(168,85,247,.25));color:var(--txt);border-color:var(--cyan)}
+
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:rgba(0,255,136,.18);border:1px solid var(--green);color:var(--txt);padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;z-index:300;display:none;box-shadow:0 0 20px rgba(0,255,136,.4)}
+.toast.show{display:block;animation:fade .25s}
+.modal-bg{position:fixed;inset:0;background:rgba(1,4,12,.78);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.show{display:flex}
+.modal{background:linear-gradient(145deg,rgba(10,26,64,.97),rgba(4,12,32,.99));border:1px solid var(--cyan);border-radius:18px;padding:16px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto}
+.splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,var(--bg1),var(--bg3));z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.splash .logo-3d{font-size:40px}
+.splash .sub{font-size:12px;letter-spacing:4px;color:var(--cyan);font-weight:800}
+.splash .dev{font-size:11px;color:var(--muted);margin-top:8px}
+.login-screen{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+.login-screen .logo-3d{font-size:34px}
+.login-box{width:100%;max-width:350px;background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:20px;backdrop-filter:blur(14px)}
+footer{border-top:1px solid var(--border);margin-top:16px;padding:12px 0;color:var(--muted);font-size:11px;text-align:center}
+footer b{color:var(--cyan)}
+@media print{.side,header,.no-print,footer,.tabs{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:1px solid #ccc;background:#fff;color:#000;box-shadow:none}}
+
+@media(max-width:900px){
+  .side{position:fixed;inset-inline-start:0;top:0;height:100vh;z-index:400;transform:translateX(100%);transition:.3s;box-shadow:0 0 30px rgba(0,0,0,.5)}
+  html[dir="ltr"] .side{transform:translateX(-100%)}
+  .side.open{transform:translateX(0)!important}
+  .main{padding:10px 10px 90px}
+  .burger{display:inline-block}
+}
+.side-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:399;display:none}
+.side-backdrop.show{display:block}
+</style>
+</head>
+<!-- END PART 1 -->
+<body>
+<div class="splash" id="splashScreen">
+  <div class="logo-3d">WASSIM 3D</div>
+  <div class="sub">DATA ANALYZER — GEN 5</div>
+  <div class="dev">Developed by Wassim Habib Shnata</div>
+</div>
+
+<div class="login-screen" id="loginScreen">
+  <div class="logo-3d">WASSIM 3D</div>
+  <div style="color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:800">DATA ANALYZER — GEN 5</div>
+  <div class="login-box">
+    <label data-i18n="user">المستخدم</label>
+    <select id="loginUser"></select>
+    <label data-i18n="pin">رمز الدخول (PIN)</label>
+    <input type="password" id="pinInput" placeholder="••••" maxlength="8">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn green" style="flex:1" onclick="login()" data-i18n="enter">دخول</button>
+      <button class="btn" style="flex:1" onclick="demoLogin()" data-i18n="demo">تجريبي</button>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px">المدير الافتراضي: 1234</div>
+    <div style="font-size:9px;color:var(--muted);margin-top:8px">Developed by <b style="color:var(--cyan)">Wassim Habib Shnata</b></div>
+  </div>
+</div>
+
+<div class="side-backdrop" id="sideBackdrop" onclick="toggleSide(false)"></div>
+
+<div class="app" id="appWrap" style="display:none">
+  <aside class="side" id="sideNav">
+    <div class="brand">
+      <div class="logo-3d">WASSIM 3D</div>
+      <div class="logo-sub">DATA ANALYZER • GEN 5</div>
+      <div class="logo-dev">Developed by Wassim Habib Shnata</div>
+    </div>
+    <nav id="nav">
+      <button class="active" data-sec="start" onclick="go('start',this)"><span class="ico">📤</span><span data-i18n="nav_start">البداية ورفع البيانات</span></button>
+      <button data-sec="dashboard" onclick="go('dashboard',this)"><span class="ico">📊</span><span data-i18n="nav_dash">لوحة القيادة</span></button>
+      <button data-sec="forecast" onclick="go('forecast',this)"><span class="ico">🔮</span><span data-i18n="nav_forecast">لوحة التنبؤ</span></button>
+      <button data-sec="archive" onclick="go('archive',this)"><span class="ico">📁</span><span data-i18n="nav_archive">الأرشفة الذكية</span></button>
+      <button data-sec="guide" onclick="go('guide',this)"><span class="ico">🤖</span><span data-i18n="nav_guide">الإرشاد الذكي</span></button>
+      <button data-sec="settings" onclick="go('settings',this)"><span class="ico">⚙️</span><span data-i18n="nav_settings">الإعدادات</span></button>
+      <button data-sec="help" onclick="go('help',this)"><span class="ico">❓</span><span data-i18n="nav_help">المساعدة</span></button>
+    </nav>
+    <div style="margin-top:14px;padding:10px;border:1px solid var(--border);border-radius:12px;font-size:10px;color:var(--muted);line-height:1.7">
+      <b style="color:var(--cyan)">WASSIM 3D Data Analyzer</b><br>
+      © 2026 Wassim Habib Shnata
+    </div>
+  </aside>
+
+  <div class="main">
+    <header>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="burger" onclick="toggleSide(true)">☰</button>
+        <div class="h-title" id="pageTitle">البداية ورفع البيانات <small>WASSIM 3D Data Analyzer — GEN 5</small></div>
+      </div>
+      <div class="h-right">
+        <div class="badge"><span class="dot"></span><span id="syncStatus">جاهز</span></div>
+        <button class="hbtn" onclick="toggleLang()" id="langBtn">EN</button>
+        <button class="hbtn" onclick="toggleTheme()" id="themeBtn">☀️</button>
+        <button class="hbtn" onclick="lock()">🔒</button>
+      </div>
+    </header>
+<!-- END PART 2 -->
+  <!-- TAB 1: START / UPLOAD -->
+  <section class="section active" id="start">
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>📤</span><span data-i18n="start_title">رفع البيانات والتحليل الأولي</span></div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:10px">
+        <span data-i18n="start_desc">ارفع ملفات CSV أو Excel (حتى 200,000 صف) لتحليلها وتنظيفها وبناء لوحة القيادة والتنبؤات تلقائياً.</span>
+      </div>
+      <div id="dropZone" style="border:2px dashed var(--border);border-radius:14px;padding:18px;text-align:center;background:rgba(0,242,254,.04);cursor:pointer" onclick="document.getElementById('fileInput').click()">
+        <div style="font-size:26px">📂</div>
+        <div style="font-weight:800;font-size:13px;margin-top:4px" data-i18n="drop_hint">اسحب الملفات هنا أو اضغط للاختيار (CSV / XLSX)</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:4px" data-i18n="drop_sub">يدعم عدة ملفات معاً ويقوم بدمجها تلقائياً</div>
+        <input type="file" id="fileInput" multiple accept=".csv,.txt,.xlsx,.xls,text/csv,text/comma-separated-values,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="handleFiles(event)">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label data-i18n="data_type">نوع البيانات</label>
+          <select id="dataType">
+            <option value="auto">كشف تلقائي (Auto)</option>
+            <option value="sales">مبيعات (Sales)</option>
+            <option value="purchases">مشتريات (Purchases)</option>
+            <option value="inventory">مخزون (Inventory)</option>
+            <option value="accounting">محاسبة (Accounting)</option>
+          </select>
+        </div>
+        <div><label data-i18n="map_tpl">قالب مطابقة الأعمدة</label>
+          <select id="mapTemplate"><option value="">— بدون قالب —</option></select>
+        </div>
+        <div><button class="btn" onclick="reDetectType()" data-i18n="btn_detect">إعادة الكشف</button></div>
+        <div><button class="btn green" onclick="loadDemoTemplates()" data-i18n="btn_demo">تحميل بيانات تجريبية</button></div>
+      </div>
+    </div>
+
+    <div class="card" id="mappingCard" style="margin-bottom:10px;display:none">
+      <div class="title"><span>🧩</span><span data-i18n="map_title">مطابقة الأعمدة</span></div>
+      <div id="mappingList" style="font-size:12px;line-height:2"></div>
+      <div class="row" style="margin-top:8px">
+        <div><label data-i18n="map_name">اسم القالب للحفظ</label><input id="mapTplName" placeholder="قالب مبيعات 2026"></div>
+        <div><button class="btn green" onclick="saveMappingTemplate()" data-i18n="btn_save_tpl">حفظ القالب</button></div>
+        <div><button class="btn" onclick="applyMappingAndClean()" data-i18n="btn_apply_map">تطبيق المطابقة والتنظيف</button></div>
+      </div>
+    </div>
+
+    <div class="card" id="qualityCard" style="margin-bottom:10px;display:none">
+      <div class="title"><span>✅</span><span data-i18n="quality_title">جودة البيانات والتنظيف</span></div>
+      <div class="grid g4" style="margin-bottom:8px">
+        <div><div style="font-size:10.5px;color:var(--muted)" data-i18n="q_score">مؤشر الجودة</div><div id="qScoreVal" style="font-weight:900;font-size:18px" class="c-green">0%</div></div>
+        <div><div style="font-size:10.5px;color:var(--muted)" data-i18n="q_missing">قيم مفقودة</div><div id="qMissingVal" style="font-weight:900;font-size:18px" class="c-yellow">0</div></div>
+        <div><div style="font-size:10.5px;color:var(--muted)" data-i18n="q_dup">تكرار</div><div id="qDupVal" style="font-weight:900;font-size:18px" class="c-pink">0</div></div>
+        <div><div style="font-size:10.5px;color:var(--muted)" data-i18n="q_out">قيم شاذة</div><div id="qOutVal" style="font-weight:900;font-size:18px" class="c-red">0</div></div>
+      </div>
+      <div class="progress" style="height:12px;border-radius:999px;background:rgba(128,128,128,.15);overflow:hidden;border:1px solid var(--border)"><i id="qualityBar" style="display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green))"></i></div>
+      <div class="row" style="margin-top:10px">
+        <div><button class="btn green" onclick="runAutoClean()" data-i18n="btn_clean">تنظيف تلقائي</button></div>
+        <div><button class="btn" onclick="undoClean()" data-i18n="btn_undo">تراجع (Undo)</button></div>
+        <div><button class="btn" onclick="exportCleanCSV()" data-i18n="btn_exp_csv">تصدير CSV نظيف</button></div>
+        <div><button class="btn" onclick="exportExcel()" data-i18n="btn_exp_xls">تصدير Excel</button></div>
+        <div><button class="btn" onclick="exportPDFReport()" data-i18n="btn_exp_pdf">تقرير PDF</button></div>
+        <div><button class="btn pink" onclick="exportPPTX()" data-i18n="btn_exp_ppt">عرض PowerPoint</button></div>
+      </div>
+    </div>
+
+    <div class="card" id="previewCard" style="margin-bottom:10px;display:none">
+      <div class="title"><span>👁️</span><span data-i18n="preview_title">معاينة البيانات</span> <span id="previewMeta" style="font-size:11px;color:var(--muted)"></span></div>
+      <div class="tbl-wrap" id="previewWrap"><table id="previewTbl"></table></div>
+    </div>
+
+    <div class="card" id="profileCard" style="margin-bottom:10px;display:none">
+      <div class="title"><span>🔬</span><span data-i18n="profile_title">تحليل الأعمدة (Profiling)</span></div>
+      <div class="tbl-wrap"><table id="profileTbl"></table></div>
+    </div>
+
+    <div class="card" id="cleanLogCard" style="display:none">
+      <div class="title"><span>📝</span><span data-i18n="clean_log_title">سجل التنظيف</span></div>
+      <div class="tbl-wrap"><table id="cleanLogTbl"></table></div>
+    </div>
+  </section>
+<!-- END PART 3 -->
+  <!-- TAB 2: DASHBOARD -->
+  <section class="section" id="dashboard">
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>🎛️</span><span data-i18n="dash_filters">فلاتر لوحة القيادة</span></div>
+      <div class="row">
+        <div><label data-i18n="f_period">الفترة الزمنية</label>
+          <select id="filterPeriod" onchange="applyDashFilter()">
+            <option value="all" data-i18n="f_all">كل الفترات</option>
+            <option value="today" data-i18n="f_today">اليوم</option>
+            <option value="week" data-i18n="f_week">هذا الأسبوع</option>
+            <option value="month" data-i18n="f_month">هذا الشهر</option>
+            <option value="quarter" data-i18n="f_quarter">هذا الربع</option>
+            <option value="year" data-i18n="f_year">هذه السنة</option>
+          </select>
+        </div>
+        <div><label data-i18n="f_from">من تاريخ</label><input type="date" id="filterFrom" onchange="applyDashFilter()"></div>
+        <div><label data-i18n="f_to">إلى تاريخ</label><input type="date" id="filterTo" onchange="applyDashFilter()"></div>
+        <div><label data-i18n="f_cat">الفئة</label><select id="filterCatD" onchange="applyDashFilter()"><option value="" data-i18n="f_all">الكل</option></select></div>
+        <div><label data-i18n="f_channel">القناة</label><select id="filterChannelD" onchange="applyDashFilter()"><option value="" data-i18n="f_all">الكل</option></select></div>
+        <div><button class="btn" onclick="resetDashFilters()" data-i18n="f_reset">إعادة تعيين</button></div>
+        <div><button class="btn small" onclick="exportDashPNG()" data-i18n="btn_png">📸 صورة PNG</button></div>
+        <div><button class="btn small green" onclick="togglePresentation()" data-i18n="btn_present">🎬 وضع العرض</button></div>
+      </div>
+      <div id="filterSummary" style="font-size:11px;color:var(--muted);margin-top:8px"></div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:10px">
+      <div class="kpi k1">
+        <div class="ic">🛒</div>
+        <div class="lbl" data-i18n="kpi_sales">الكمية</div>
+        <div class="val" id="kpiSalesVal">0</div>
+        <span class="chg" id="kpiSalesChg">—</span>
+      </div>
+      <div class="kpi k2">
+        <div class="ic">💰</div>
+        <div class="lbl" data-i18n="kpi_rev">إجمالي الإيراد</div>
+        <div class="val" id="kpiRevVal">0</div>
+        <span class="chg" id="kpiRevChg">—</span>
+      </div>
+      <div class="kpi k3">
+        <div class="ic">📈</div>
+        <div class="lbl" data-i18n="kpi_profit">إجمالي الربح</div>
+        <div class="val" id="kpiProfitVal">0</div>
+        <span class="chg" id="kpiProfitChg">—</span>
+      </div>
+      <div class="kpi k4">
+        <div class="ic">👥</div>
+        <div class="lbl" data-i18n="kpi_customers">إجمالي العملاء</div>
+        <div class="val" id="kpiCustVal">0</div>
+        <span class="chg" id="kpiCustChg">—</span>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:10px">
+      <div class="card">
+        <div class="title"><span>📈</span><span data-i18n="chart_revenue_trend">اتجاه الإيراد</span></div>
+        <div style="position:relative;height:220px"><canvas id="chartRevenueTrend" style="width:100%;height:100%;display:block"></canvas></div>
+        <div id="revTrendHint" style="font-size:10.5px;color:var(--muted);text-align:center;margin-top:4px"></div>
+      </div>
+      <div class="card">
+        <div class="title"><span>🍩</span><span data-i18n="chart_channels">التوزيع حسب القناة</span></div>
+        <div style="display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap">
+          <div style="position:relative">
+            <svg width="150" height="150" viewBox="0 0 42 42" id="donutChannels"></svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
+              <div id="donutCenterVal" style="font-weight:900;font-size:16px">0</div>
+              <div style="font-size:9px;color:var(--muted)" data-i18n="donut_sales">مبيعات</div>
+            </div>
+          </div>
+          <div id="legendChannels" style="font-size:11.5px;line-height:2"></div>
+        </div>
+      </div>
+    </div>
+<!-- END PART 4 -->
+    <div class="grid g2" style="margin-bottom:10px">
+      <div class="card">
+        <div class="title"><span>📊</span><span data-i18n="chart_month_cmp">المبيعات: الشهر الحالي vs السابق</span></div>
+        <div style="position:relative;height:220px"><canvas id="chartMonthCmp" style="width:100%;height:100%;display:block"></canvas></div>
+        <div style="display:flex;gap:14px;justify-content:center;font-size:11px;margin-top:6px">
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#a855f7;margin-inline-end:5px"></i><span data-i18n="legend_current">الشهر الحالي</span></span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#38bdf8;margin-inline-end:5px"></i><span data-i18n="legend_previous">الشهر السابق</span></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title"><span>🏆</span><span data-i18n="chart_top_products">أفضل المنتجات مبيعاً</span></div>
+        <div id="topProductsList" style="font-size:12px;line-height:1.8"></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:10px">
+      <div class="card">
+        <div class="title"><span>🥧</span><span data-i18n="chart_categories">التوزيع حسب الفئة</span></div>
+        <div style="display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap">
+          <div style="position:relative">
+            <svg width="150" height="150" viewBox="0 0 42 42" id="donutCategories"></svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
+              <div id="donutCatTotal" style="font-weight:900;font-size:14px">0</div>
+              <div style="font-size:9px;color:var(--muted)" data-i18n="donut_revenue">إيراد</div>
+            </div>
+          </div>
+          <div id="legendCategories" style="font-size:11.5px;line-height:2"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title"><span>🧾</span><span data-i18n="chart_recent_orders">أحدث الطلبات</span></div>
+        <div class="tbl-wrap" style="max-height:230px;overflow-y:auto"><table id="recentOrdersTbl"></table></div>
+      </div>
+    </div>
+
+    <!-- Extra charts for other data types (hidden by default) -->
+    <div class="grid g2" id="dashExtraCharts" style="display:none;margin-bottom:10px">
+      <div class="card">
+        <div class="title"><span>📉</span><span id="extraChartTitle">—</span></div>
+        <div style="position:relative;height:220px"><canvas id="chartExtra" style="width:100%;height:100%;display:block"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="title"><span>📋</span><span data-i18n="extra_summary">ملخص التحليل</span></div>
+        <div id="extraSummary" style="font-size:12px;line-height:2"></div>
+      </div>
+    </div>
+
+    <!-- Sparklines / quick insights row -->
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>⚡</span><span data-i18n="quick_insights">قراءات سريعة</span></div>
+      <div class="grid g4" id="quickInsights" style="font-size:12px;line-height:1.9"></div>
+    </div>
+  </section>
+<!-- END PART 5 -->
+  <!-- TAB 3: FORECAST -->
+  <section class="section" id="forecast">
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>🎯</span><span data-i18n="fc_title">إعدادات التنبؤ</span></div>
+      <div class="row">
+        <div><label data-i18n="fc_method">الطريقة</label>
+          <select id="fcMethod" onchange="renderForecast()">
+            <option value="ma" data-i18n="fc_m_ma">المتوسط المتحرك</option>
+            <option value="linear" data-i18n="fc_m_linear">الانحدار الخطي</option>
+            <option value="exp" data-i18n="fc_m_exp">التمهيد الأسي</option>
+          </select>
+        </div>
+        <div><label data-i18n="fc_horizon">عدد الفترات المستقبلية</label><input type="number" id="fcHorizon" value="6" min="1" max="24" onchange="renderForecast()"></div>
+        <div><label data-i18n="fc_window">نافذة المتوسط المتحرك</label><input type="number" id="fcWindow" value="3" min="2" max="12" onchange="renderForecast()"></div>
+        <div><label data-i18n="fc_base">السيناريو الأساسي — نمو %</label><input type="number" id="fcBaseGrowth" value="0" step="0.5" onchange="renderForecast()"></div>
+        <div><label data-i18n="fc_pess">المتحفظ — نمو %</label><input type="number" id="fcPessGrowth" value="-5" step="0.5" onchange="renderForecast()"></div>
+        <div><label data-i18n="fc_opt">المتفائل — نمو %</label><input type="number" id="fcOptGrowth" value="5" step="0.5" onchange="renderForecast()"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div><button class="btn green" onclick="renderForecast()" data-i18n="fc_run">تشغيل التنبؤ</button></div>
+        <div><button class="btn small" onclick="exportForecastCSV()" data-i18n="fc_exp_csv">تصدير CSV</button></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>🔮</span><span data-i18n="fc_chart_title">مقارنة السيناريوهات الثلاثة</span></div>
+      <div style="position:relative;height:260px"><canvas id="chartForecast" style="width:100%;height:100%;display:block"></canvas></div>
+      <div style="display:flex;gap:14px;justify-content:center;font-size:11px;margin-top:6px;flex-wrap:wrap">
+        <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00f2fe;margin-inline-end:5px"></i><span data-i18n="fc_legend_hist">تاريخي</span></span>
+        <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00ff88;margin-inline-end:5px"></i><span data-i18n="fc_legend_base">أساسي</span></span>
+        <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#facc15;margin-inline-end:5px"></i><span data-i18n="fc_legend_pess">متحفظ</span></span>
+        <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#a855f7;margin-inline-end:5px"></i><span data-i18n="fc_legend_opt">متفائل</span></span>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:10px">
+      <div class="card">
+        <div class="title"><span>🟡</span><span data-i18n="fc_card_pess">السيناريو المتحفظ</span></div>
+        <div id="fcPessCard" style="font-size:13px;line-height:2"></div>
+      </div>
+      <div class="card">
+        <div class="title"><span>🟢</span><span data-i18n="fc_card_base">السيناريو الأساسي</span></div>
+        <div id="fcBaseCard" style="font-size:13px;line-height:2"></div>
+      </div>
+      <div class="card">
+        <div class="title"><span>🟣</span><span data-i18n="fc_card_opt">السيناريو المتفائل</span></div>
+        <div id="fcOptCard" style="font-size:13px;line-height:2"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>📋</span><span data-i18n="fc_table_title">جدول التوقعات التفصيلي</span></div>
+      <div class="tbl-wrap"><table id="forecastTable"></table></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="title"><span>🎯</span><span data-i18n="fc_accuracy">دقة التوقع (Backtesting)</span></div>
+        <div id="fcAccuracy" style="font-size:13px;line-height:2"></div>
+      </div>
+      <div class="card">
+        <div class="title"><span>🧪</span><span data-i18n="fc_whatif">تحليل What-if</span></div>
+        <div id="fcWhatIf" style="font-size:12.5px;line-height:2"></div>
+      </div>
+    </div>
+  </section>
+<!-- END PART 6 -->
+  <!-- TAB 4: SMART ARCHIVE -->
+  <section class="section" id="archive">
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>📁</span><span data-i18n="ar_title">الأرشفة الذكية</span></div>
+      <div class="row">
+        <div><label data-i18n="ar_session">اسم الجلسة</label><input id="arSessionName" placeholder="تحليل مبيعات ديسمبر 2026"></div>
+        <div><label data-i18n="ar_notes">ملاحظات</label><input id="arSessionNotes" placeholder="ملاحظات اختيارية"></div>
+        <div><button class="btn green" onclick="saveArchiveSession()" data-i18n="ar_save_btn">حفظ الجلسة الحالية</button></div>
+        <div><button class="btn small" onclick="exportArchiveJSON()" data-i18n="ar_export">تصدير الأرشيف JSON</button></div>
+        <div><button class="btn small" onclick="document.getElementById('archiveImportFile').click()" data-i18n="ar_import">استيراد أرشيف</button></div>
+        <input type="file" id="archiveImportFile" accept=".json" style="display:none" onchange="importArchiveJSON(event)">
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>🔍</span><span data-i18n="ar_search_title">بحث وفلترة الجلسات</span></div>
+      <div class="row">
+        <div><label data-i18n="ar_search">بحث</label><input id="arSearchInput" oninput="renderArchiveSessions()" placeholder="اسم الجلسة / ملاحظة"></div>
+        <div><label data-i18n="ar_from">من تاريخ</label><input type="date" id="arFromInput" onchange="renderArchiveSessions()"></div>
+        <div><label data-i18n="ar_to">إلى تاريخ</label><input type="date" id="arToInput" onchange="renderArchiveSessions()"></div>
+        <div><button class="btn" onclick="resetArchiveFilters()" data-i18n="ar_reset">إعادة تعيين</button></div>
+      </div>
+      <div class="tbl-wrap"><table id="archiveSessionsTbl"></table></div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>⚖️</span><span data-i18n="ar_compare_title">مقارنة جلستين</span></div>
+      <div class="row">
+        <div><label data-i18n="ar_cmp_a">الجلسة أ</label><select id="arCmpA"></select></div>
+        <div><label data-i18n="ar_cmp_b">الجلسة ب</label><select id="arCmpB"></select></div>
+        <div><button class="btn green" onclick="compareArchiveSessions()" data-i18n="ar_cmp_btn">مقارنة</button></div>
+      </div>
+      <div id="arCompareResult" style="margin-top:10px;font-size:12.5px;line-height:2"></div>
+    </div>
+    <div class="card">
+      <div class="title"><span>🧪</span><span data-i18n="ar_snap_title">اللقطات المحفوظة (Snapshots)</span></div>
+      <div class="tbl-wrap"><table id="archiveSnapshotsTbl"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SMART GUIDANCE -->
+  <section class="section" id="guide">
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>🤖</span><span data-i18n="gd_title">الإرشاد الذكي</span></div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:8px" data-i18n="gd_desc">
+        يحلل النظام بياناتك محلياً ويولّد رؤى تلقائية وتوصيات جاهزة للتصدير، مع إمكانية ربط الذكاء الاصطناعي (اختياري) أو استيراد بيانات من WASSIM 3D ERP.
+      </div>
+      <div class="row">
+        <div><button class="btn green" onclick="runSmartInsights()" data-i18n="gd_run">توليد الرؤى الآن</button></div>
+        <div><button class="btn" onclick="exportExecutiveSummaryPDF()" data-i18n="gd_export_pdf">ملخص تنفيذي PDF</button></div>
+        <div><button class="btn small" onclick="importFromERP()" data-i18n="gd_import_erp">استيراد من WASSIM ERP</button></div>
+        <input type="file" id="erpImportFile" accept=".json,.csv" style="display:none" onchange="handleERPImport(event)">
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>💡</span><span data-i18n="gd_insights_title">الرؤى الذكية التلقائية</span></div>
+      <div id="gdInsightsList" style="font-size:12.5px;line-height:2"></div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:10px">
+      <div class="card">
+        <div class="title"><span>📝</span><span data-i18n="gd_exec_title">الملخص التنفيذي</span></div>
+        <div id="gdExecSummary" style="font-size:12.5px;line-height:2"></div>
+      </div>
+      <div class="card">
+        <div class="title"><span>🔔</span><span data-i18n="gd_alerts_title">تنبيهات وتوصيات</span></div>
+        <div id="gdAlerts" style="font-size:12.5px;line-height:2"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>💬</span><span data-i18n="gd_ask_title">مساعد الأسئلة (محلي)</span></div>
+      <div class="row">
+        <div><label data-i18n="gd_ask_lbl">اسأل سؤالاً عن بياناتك</label><input id="gdAskInput" placeholder="كم ربحنا هذا الشهر؟ من أكبر عميل؟"></div>
+        <div><button class="btn green" onclick="askLocalAssistant()" data-i18n="gd_ask_btn">اسأل</button></div>
+      </div>
+      <div id="gdAskAnswer" style="margin-top:8px;font-size:12.5px;line-height:2"></div>
+      <div id="gdSuggestions" style="margin-top:6px;font-size:11px;color:var(--muted)"></div>
+    </div>
+
+    <div class="card">
+      <div class="title"><span>🧠</span><span data-i18n="gd_ai_title">الذكاء الاصطناعي السحابي (اختياري)</span></div>
+      <div class="row">
+        <div><label data-i18n="gd_ai_q">سؤالك للـ AI</label><input id="gdAiQuestion" placeholder="حلل لي أداء المبيعات واقترح توصيات"></div>
+        <div><button class="btn" onclick="askCloudAI()" data-i18n="gd_ai_btn">اسأل AI</button></div>
+      </div>
+      <div id="gdAiAnswer" style="margin-top:8px;font-size:12.5px;line-height:2"></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px" data-i18n="gd_ai_hint">يتطلب مفتاح API من الإعدادات + إنترنت. يتوقف تلقائياً بدون إنترنت ويظل المساعد المحلي يعمل.</div>
+    </div>
+  </section>
+<!-- END PART 7 -->
+  <!-- TAB 6: SETTINGS -->
+  <section class="section" id="settings">
+    <div class="grid g2">
+      <div class="card">
+        <div class="title"><span>🌐</span><span data-i18n="st_general">الإعدادات العامة</span></div>
+        <div class="row">
+          <div><label data-i18n="st_lang">اللغة</label><select id="setLang" onchange="changeLangSetting(this.value)"><option value="ar">العربية</option><option value="en">English</option></select></div>
+          <div><label data-i18n="st_theme">المظهر</label><select id="setTheme" onchange="changeThemeSetting(this.value)"><option value="dark" data-i18n="st_dark">ليلي</option><option value="light" data-i18n="st_light">نهاري</option></select></div>
+          <div><label data-i18n="st_cur">العملة</label><select id="setCurrency" onchange="saveGeneralSettings()"><option value="SYP">SYP ل.س</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="SAR">SAR ر.س</option><option value="AED">AED د.إ</option></select></div>
+        </div>
+        <label data-i18n="st_company">اسم الشركة / الجهة</label><input id="setCompany" placeholder="اسم شركتك">
+        <div class="row" style="margin-top:6px">
+          <div><label data-i18n="st_colorblind">وضع ملائم لعمى الألوان</label><select id="setColorblind" onchange="saveGeneralSettings()"><option value="0" data-i18n="st_off">معطل</option><option value="1" data-i18n="st_on">مفعل</option></select></div>
+          <div><label data-i18n="st_presmode">وضع العرض الافتراضي</label><select id="setPresMode" onchange="saveGeneralSettings()"><option value="0" data-i18n="st_off">معطل</option><option value="1" data-i18n="st_on">مفعل</option></select></div>
+        </div>
+        <button class="btn green" style="margin-top:8px" onclick="saveGeneralSettings()" data-i18n="st_save">حفظ الإعدادات</button>
+      </div>
+
+      <div class="card">
+        <div class="title"><span>👥</span><span data-i18n="st_users">المستخدمون والصلاحيات</span></div>
+        <div class="row">
+          <div><label data-i18n="st_uname">الاسم</label><input id="usName"></div>
+          <div><label data-i18n="st_upin">رمز PIN</label><input id="usPin" maxlength="8"></div>
+          <div><label data-i18n="st_urole">الدور</label><select id="usRole">
+            <option value="admin" data-i18n="role_admin">مدير</option>
+            <option value="datamanager" data-i18n="role_datamanager">مدير بيانات</option>
+            <option value="analyst" data-i18n="role_analyst">محلل</option>
+            <option value="viewer" data-i18n="role_viewer">مشاهد</option>
+          </select></div>
+          <div><button class="btn green" onclick="addUser()" data-i18n="st_add_user">إضافة مستخدم</button></div>
+        </div>
+        <div class="tbl-wrap"><table id="usersTbl"></table></div>
+        <div class="title" style="margin-top:10px"><span>📜</span><span data-i18n="st_audit">سجل التدقيق</span></div>
+        <div class="tbl-wrap" style="max-height:180px;overflow-y:auto"><table id="auditTbl"></table></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:10px">
+      <div class="card">
+        <div class="title"><span>☁️</span><span data-i18n="st_sync">المزامنة السحابية (Supabase)</span></div>
+        <label>Supabase URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co">
+        <label>Supabase Anon Key</label><input id="sbKey" type="password" placeholder="eyJhbGciOi...">
+        <div class="row" style="margin-top:8px">
+          <div><button class="btn green" onclick="saveSyncSettings()" data-i18n="st_sync_save">حفظ</button></div>
+          <div><button class="btn" onclick="testSyncConnection()" data-i18n="st_sync_test">اختبار الاتصال</button></div>
+          <div><button class="btn pink" onclick="syncNow()" data-i18n="st_sync_now">مزامنة الآن</button></div>
+        </div>
+        <div id="sbStatus" style="font-size:11.5px;color:var(--muted);margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <div class="title"><span>🤖</span><span data-i18n="st_ai">الذكاء الاصطناعي (اختياري)</span></div>
+        <div class="row">
+          <div><label data-i18n="st_ai_prov">المزود</label><select id="aiProv"><option value="openai">OpenAI</option><option value="gemini">Gemini</option></select></div>
+          <div><label>API Key</label><input id="aiKey" type="password"></div>
+          <div><label>Model</label><input id="aiModel" placeholder="gpt-4o-mini"></div>
+          <div><button class="btn green" onclick="saveAI()" data-i18n="st_save">حفظ</button></div>
+        </div>
+        <div class="title" style="margin-top:10px"><span>🔐</span><span data-i18n="st_enc">تشفير البيانات</span></div>
+        <div class="row">
+          <div><label data-i18n="st_enc_pass">كلمة مرور التشفير</label><input id="encPass" type="password" placeholder="كلمة مرور قوية"></div>
+          <div><button class="btn" onclick="enableEncryption()" data-i18n="st_enc_on">تفعيل التشفير</button></div>
+          <div><button class="btn pink" onclick="disableEncryption()" data-i18n="st_enc_off">إلغاء التشفير</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div class="title"><span>💾</span><span data-i18n="st_backup">النسخ الاحتياطي</span></div>
+      <div class="row">
+        <div><button class="btn green" onclick="exportBackupJSON()" data-i18n="st_bk_exp">تصدير JSON</button></div>
+        <div><button class="btn" onclick="document.getElementById('importBackupFile').click()" data-i18n="st_bk_imp">استيراد JSON</button></div>
+        <input type="file" id="importBackupFile" accept=".json" style="display:none" onchange="importBackupJSON(event)">
+        <div><button class="btn pink" onclick="resetAllData()" data-i18n="st_reset">تصفير النظام</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: HELP -->
+  <section class="section" id="help">
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>❓</span><span data-i18n="hp_guide_title">دليل الاستخدام السريع</span></div>
+      <div id="helpGuide" style="font-size:12px;line-height:2;color:var(--muted)"></div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>🚀</span><span data-i18n="hp_demo_title">البيانات التجريبية والقوالب</span></div>
+      <div class="row">
+        <div><button class="btn green" onclick="loadDemoDataset('sales')" data-i18n="hp_demo_sales">تحميل مبيعات تجريبية</button></div>
+        <div><button class="btn green" onclick="loadDemoDataset('purchases')" data-i18n="hp_demo_purch">تحميل مشتريات تجريبية</button></div>
+        <div><button class="btn green" onclick="loadDemoDataset('inventory')" data-i18n="hp_demo_inv">تحميل مخزون تجريبي</button></div>
+        <div><button class="btn green" onclick="loadDemoDataset('accounting')" data-i18n="hp_demo_acc">تحميل محاسبة تجريبية</button></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div><button class="btn small" onclick="downloadSampleCSV('sales')">CSV قالب مبيعات</button></div>
+        <div><button class="btn small" onclick="downloadSampleCSV('purchases')">CSV قالب مشتريات</button></div>
+        <div><button class="btn small" onclick="downloadSampleCSV('inventory')">CSV قالب مخزون</button></div>
+        <div><button class="btn small" onclick="downloadSampleCSV('accounting')">CSV قالب محاسبة</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="title"><span>☁️</span><span data-i18n="hp_sb_title">دليل إعداد Supabase (اختياري)</span></div>
+      <div id="helpSupabase" style="font-size:12px;line-height:2;color:var(--muted)"></div>
+    </div>
+    <div class="card">
+      <div class="title"><span>ℹ️</span><span data-i18n="hp_about_title">حول المنتج</span></div>
+      <div style="font-size:12px;line-height:2;color:var(--muted)">
+        <b style="color:var(--cyan);font-size:15px">WASSIM 3D Data Analyzer — GEN 5</b><br>
+        <span data-i18n="hp_about_desc">أداة تحليل بيانات متكاملة تعمل أوفلاين، تدعم حتى 200,000 صف، مع تنظيف ذكي، لوحة قيادة، تنبؤ بثلاثة سيناريوهات، أرشفة، إرشاد ذكي، وتصدير PDF/PPTX/Excel.</span><br>
+        <b data-i18n="hp_dev">المطور:</b> <b style="color:var(--cyan)">Wassim Habib Shnata — وسيم حبيب شناتا</b><br>
+        <b data-i18n="hp_ver">الإصدار:</b> 2026 — GEN 5 • <span data-i18n="hp_changelog">سجل التغييرات:</span> V1
+      </div>
+    </div>
+  </section>
+
+  <footer>WASSIM 3D Data Analyzer — <b>GEN 5</b> © 2026 — Developed by <b>Wassim Habib Shnata</b></footer>
+  </div><!-- /.main -->
+</div><!-- /.app -->
+
+<div class="modal-bg" id="printModal">
+  <div class="modal">
+    <div id="printContent"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn green" style="flex:1" onclick="window.print()" data-i18n="btn_print">طباعة</button>
+      <button class="btn pink" style="flex:1" onclick="closeModal()" data-i18n="btn_close">إغلاق</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<!-- END PART 8 -->
+<script>
+/* ==================== CONSTANTS & STATE ==================== */
+const LS_KEY = 'wassim_da_gen5_2026';
+const DB_NAME = 'wassim_da_db';
+const DB_VERSION = 1;
+let db = null, DB_READY = false;
+
+const DEFAULT_USERS = [
+  {id:'u1', name:'المدير', pin:'1234', role:'admin'},
+  {id:'u2', name:'مدير البيانات', pin:'2222', role:'datamanager'},
+  {id:'u3', name:'المحلل', pin:'3333', role:'analyst'},
+  {id:'u4', name:'المشاهد', pin:'4444', role:'viewer'}
+];
+
+const ROLE_PERMS = {
+  admin:      ['start','dashboard','forecast','archive','guide','settings','help'],
+  datamanager:['start','dashboard','forecast','archive','guide','help'],
+  analyst:    ['start','dashboard','forecast','archive','guide','help'],
+  viewer:     ['dashboard','forecast','help']
+};
+
+let S = {
+  settings:{lang:'ar', theme:'dark', cur:'SYP', company:'WASSIM 3D Data Analyzer', colorblind:0, presMode:0},
+  users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+  currentUser: null,
+  dataset: {
+    id: null, type: 'sales', fileName: '', headers: [], rawRows: [], cleanRows: [],
+    mapped: {}, profiles: [], cleanLog: [], quality: {score:0, missing:0, dup:0, outliers:0},
+    metrics: {}, charts: {}, extra: {}, createdAt: null
+  },
+  datasetsHistory: [],
+  mappings: {},
+  archive: [],
+  snapshots: [],
+  auditLog: [],
+  sync: {url:'', key:'', connected:false},
+  ai: {prov:'openai', key:'', model:'gpt-4o-mini'},
+  forecast: {method:'ma', horizon:6, window:3, base:0, pess:-5, opt:5},
+  filters: {period:'all', from:'', to:'', cat:'', channel:''},
+  cleanUndoStack: [],
+  cache: {}
+};
+
+const I18N = {
+  ar: {
+    user:'المستخدم', pin:'رمز الدخول (PIN)', enter:'دخول', demo:'تجريبي',
+    nav_start:'البداية ورفع البيانات', nav_dash:'لوحة القيادة', nav_forecast:'لوحة التنبؤ', nav_archive:'الأرشفة الذكية', nav_guide:'الإرشاد الذكي', nav_settings:'الإعدادات', nav_help:'المساعدة',
+    start_title:'رفع البيانات والتحليل الأولي', start_desc:'ارفع ملفات CSV أو Excel (حتى 200,000 صف) لتحليلها وتنظيفها وبناء لوحة القيادة والتنبؤات تلقائياً.',
+    drop_hint:'اسحب الملفات هنا أو اضغط للاختيار (CSV / XLSX)', drop_sub:'يدعم عدة ملفات معاً ويقوم بدمجها تلقائياً', data_type:'نوع البيانات', map_tpl:'قالب مطابقة الأعمدة', btn_detect:'إعادة الكشف', btn_demo:'تحميل بيانات تجريبية',
+    map_title:'مطابقة الأعمدة', map_name:'اسم القالب للحفظ', btn_save_tpl:'حفظ القالب', btn_apply_map:'تطبيق المطابقة والتنظيف',
+    quality_title:'جودة البيانات والتنظيف', q_score:'مؤشر الجودة', q_missing:'قيم مفقودة', q_dup:'تكرار', q_out:'قيم شاذة', btn_clean:'تنظيف تلقائي', btn_undo:'تراجع (Undo)', btn_exp_csv:'تصدير CSV نظيف', btn_exp_xls:'تصدير Excel', btn_exp_pdf:'تقرير PDF', btn_exp_ppt:'عرض PowerPoint',
+    preview_title:'معاينة البيانات', profile_title:'تحليل الأعمدة (Profiling)', clean_log_title:'سجل التنظيف',
+    dash_filters:'فلاتر لوحة القيادة', f_period:'الفترة الزمنية', f_all:'الكل', f_today:'اليوم', f_week:'هذا الأسبوع', f_month:'هذا الشهر', f_quarter:'هذا الربع', f_year:'هذه السنة', f_from:'من تاريخ', f_to:'إلى تاريخ', f_cat:'الفئة', f_channel:'القناة', f_reset:'إعادة تعيين', btn_png:'📸 صورة PNG', btn_present:'🎬 وضع العرض',
+    kpi_sales:'الكمية', kpi_rev:'إجمالي الإيراد', kpi_profit:'إجمالي الربح', kpi_customers:'إجمالي العملاء',
+    chart_revenue_trend:'اتجاه الإيراد', chart_channels:'التوزيع حسب القناة', donut_sales:'مبيعات',
+    chart_month_cmp:'المبيعات: الشهر الحالي vs السابق', legend_current:'الشهر الحالي', legend_previous:'الشهر السابق', chart_top_products:'أفضل المنتجات مبيعاً', chart_categories:'التوزيع حسب الفئة', donut_revenue:'إيراد', chart_recent_orders:'أحدث الطلبات', extra_summary:'ملخص التحليل', quick_insights:'قراءات سريعة',
+    fc_title:'إعدادات التنبؤ', fc_method:'الطريقة', fc_m_ma:'المتوسط المتحرك', fc_m_linear:'الانحدار الخطي', fc_m_exp:'التمهيد الأسي', fc_horizon:'عدد الفترات المستقبلية', fc_window:'نافذة المتوسط المتحرك', fc_base:'السيناريو الأساسي — نمو %', fc_pess:'المتحفظ — نمو %', fc_opt:'المتفائل — نمو %', fc_run:'تشغيل التنبؤ', fc_exp_csv:'تصدير CSV', fc_chart_title:'مقارنة السيناريوهات الثلاثة', fc_legend_hist:'تاريخي', fc_legend_base:'أساسي', fc_legend_pess:'متحفظ', fc_legend_opt:'متفائل', fc_card_pess:'السيناريو المتحفظ', fc_card_base:'السيناريو الأساسي', fc_card_opt:'السيناريو المتفائل', fc_table_title:'جدول التوقعات التفصيلي', fc_accuracy:'دقة التوقع (Backtesting)', fc_whatif:'تحليل What-if',
+    ar_title:'الأرشفة الذكية', ar_session:'اسم الجلسة', ar_notes:'ملاحظات', ar_save_btn:'حفظ الجلسة الحالية', ar_export:'تصدير الأرشيف JSON', ar_import:'استيراد أرشيف', ar_search_title:'بحث وفلترة الجلسات', ar_search:'بحث', ar_from:'من تاريخ', ar_to:'إلى تاريخ', ar_reset:'إعادة تعيين', ar_compare_title:'مقارنة جلستين', ar_cmp_a:'الجلسة أ', ar_cmp_b:'الجلسة ب', ar_cmp_btn:'مقارنة', ar_snap_title:'اللقطات المحفوظة (Snapshots)',
+    gd_title:'الإرشاد الذكي', gd_desc:'يحلل النظام بياناتك محلياً ويولّد رؤى تلقائية وتوصيات جاهزة للتصدير، مع إمكانية ربط الذكاء الاصطناعي (اختياري) أو استيراد بيانات من WASSIM 3D ERP.', gd_run:'توليد الرؤى الآن', gd_export_pdf:'ملخص تنفيذي PDF', gd_import_erp:'استيراد من WASSIM ERP', gd_insights_title:'الرؤى الذكية التلقائية', gd_exec_title:'الملخص التنفيذي', gd_alerts_title:'تنبيهات وتوصيات', gd_ask_title:'مساعد الأسئلة (محلي)', gd_ask_lbl:'اسأل سؤالاً عن بياناتك', gd_ask_btn:'اسأل', gd_ai_title:'الذكاء الاصطناعي السحابي (اختياري)', gd_ai_q:'سؤالك للـ AI', gd_ai_btn:'اسأل AI', gd_ai_hint:'يتطلب مفتاح API من الإعدادات + إنترنت. يتوقف تلقائياً بدون إنترنت ويظل المساعد المحلي يعمل.',
+    st_general:'الإعدادات العامة', st_lang:'اللغة', st_theme:'المظهر', st_dark:'ليلي', st_light:'نهاري', st_cur:'العملة', st_company:'اسم الشركة / الجهة', st_colorblind:'وضع ملائم لعمى الألوان', st_off:'معطل', st_on:'مفعل', st_presmode:'وضع العرض الافتراضي', st_save:'حفظ الإعدادات',
+    st_users:'المستخدمون والصلاحيات', st_uname:'الاسم', st_upin:'رمز PIN', st_urole:'الدور', role_admin:'مدير', role_datamanager:'مدير بيانات', role_analyst:'محلل', role_viewer:'مشاهد', st_add_user:'إضافة مستخدم', st_audit:'سجل التدقيق',
+    st_sync:'المزامنة السحابية (Supabase)', st_sync_save:'حفظ', st_sync_test:'اختبار الاتصال', st_sync_now:'مزامنة الآن', st_ai:'الذكاء الاصطناعي (اختياري)', st_ai_prov:'المزود', st_enc:'تشفير البيانات', st_enc_pass:'كلمة مرور التشفير', st_enc_on:'تفعيل التشفير', st_enc_off:'إلغاء التشفير', st_backup:'النسخ الاحتياطي', st_bk_exp:'تصدير JSON', st_bk_imp:'استيراد JSON', st_reset:'تصفير النظام',
+    hp_guide_title:'دليل الاستخدام السريع', hp_demo_title:'البيانات التجريبية والقوالب', hp_demo_sales:'تحميل مبيعات تجريبية', hp_demo_purch:'تحميل مشتريات تجريبية', hp_demo_inv:'تحميل مخزون تجريبي', hp_demo_acc:'تحميل محاسبة تجريبية', hp_sb_title:'دليل إعداد Supabase (اختياري)', hp_about_title:'حول المنتج', hp_about_desc:'أداة تحليل بيانات متكاملة تعمل أوفلاين، تدعم حتى 200,000 صف، مع تنظيف ذكي، لوحة قيادة، تنبؤ بثلاثة سيناريوهات، أرشفة، إرشاد ذكي، وتصدير PDF/PPTX/Excel.', hp_dev:'المطور:', hp_ver:'الإصدار:', hp_changelog:'سجل التغييرات:',
+    btn_print:'طباعة', btn_close:'إغلاق'
+  },
+  en: {
+    user:'User', pin:'PIN Code', enter:'Enter', demo:'Demo',
+    nav_start:'Start & Upload', nav_dash:'Dashboard', nav_forecast:'Forecast', nav_archive:'Smart Archive', nav_guide:'Smart Guidance', nav_settings:'Settings', nav_help:'Help',
+    start_title:'Upload Data & Initial Analysis', start_desc:'Upload CSV or Excel files (up to 200,000 rows) to analyze, clean, and auto-build dashboard and forecasts.',
+    drop_hint:'Drag files here or click to select (CSV / XLSX)', drop_sub:'Supports multiple files and auto-merges them', data_type:'Data Type', map_tpl:'Column Mapping Template', btn_detect:'Re-detect', btn_demo:'Load Demo Data',
+    map_title:'Column Mapping', map_name:'Template Name to Save', btn_save_tpl:'Save Template', btn_apply_map:'Apply Mapping & Clean',
+    quality_title:'Data Quality & Cleaning', q_score:'Quality Score', q_missing:'Missing Values', q_dup:'Duplicates', q_out:'Outliers', btn_clean:'Auto Clean', btn_undo:'Undo', btn_exp_csv:'Export Clean CSV', btn_exp_xls:'Export Excel', btn_exp_pdf:'PDF Report', btn_exp_ppt:'PowerPoint',
+    preview_title:'Data Preview', profile_title:'Column Profiling', clean_log_title:'Cleaning Log',
+    dash_filters:'Dashboard Filters', f_period:'Period', f_all:'All', f_today:'Today', f_week:'This Week', f_month:'This Month', f_quarter:'This Quarter', f_year:'This Year', f_from:'From Date', f_to:'To Date', f_cat:'Category', f_channel:'Channel', f_reset:'Reset', btn_png:'📸 PNG Image', btn_present:'🎬 Presentation Mode',
+    kpi_sales:'Quantity', kpi_rev:'Total Revenue', kpi_profit:'Total Profit', kpi_customers:'Total Customers',
+    chart_revenue_trend:'Revenue Trend', chart_channels:'Sales by Channel', donut_sales:'Sales',
+    chart_month_cmp:'Monthly Sales vs Previous', legend_current:'Current Month', legend_previous:'Previous Month', chart_top_products:'Top Selling Products', chart_categories:'Revenue by Category', donut_revenue:'Revenue', chart_recent_orders:'Recent Orders', extra_summary:'Analysis Summary', quick_insights:'Quick Insights',
+    fc_title:'Forecast Settings', fc_method:'Method', fc_m_ma:'Moving Average', fc_m_linear:'Linear Regression', fc_m_exp:'Exponential Smoothing', fc_horizon:'Future Periods', fc_window:'Moving Avg Window', fc_base:'Base Scenario — Growth %', fc_pess:'Pessimistic — Growth %', fc_opt:'Optimistic — Growth %', fc_run:'Run Forecast', fc_exp_csv:'Export CSV', fc_chart_title:'Three Scenarios Comparison', fc_legend_hist:'Historical', fc_legend_base:'Base', fc_legend_pess:'Pessimistic', fc_legend_opt:'Optimistic', fc_card_pess:'Pessimistic Scenario', fc_card_base:'Base Scenario', fc_card_opt:'Optimistic Scenario', fc_table_title:'Detailed Forecast Table', fc_accuracy:'Forecast Accuracy (Backtesting)', fc_whatif:'What-if Analysis',
+    ar_title:'Smart Archive', ar_session:'Session Name', ar_notes:'Notes', ar_save_btn:'Save Current Session', ar_export:'Export Archive JSON', ar_import:'Import Archive', ar_search_title:'Search & Filter Sessions', ar_search:'Search', ar_from:'From Date', ar_to:'To Date', ar_reset:'Reset', ar_compare_title:'Compare Two Sessions', ar_cmp_a:'Session A', ar_cmp_b:'Session B', ar_cmp_btn:'Compare', ar_snap_title:'Saved Snapshots',
+    gd_title:'Smart Guidance', gd_desc:'Analyzes your data locally and generates automatic insights and ready-to-export recommendations, with optional AI or WASSIM 3D ERP import.', gd_run:'Generate Insights Now', gd_export_pdf:'Executive Summary PDF', gd_import_erp:'Import from WASSIM ERP', gd_insights_title:'Automatic Smart Insights', gd_exec_title:'Executive Summary', gd_alerts_title:'Alerts & Recommendations', gd_ask_title:'Local Q&A Assistant', gd_ask_lbl:'Ask a question about your data', gd_ask_btn:'Ask', gd_ai_title:'Cloud AI (Optional)', gd_ai_q:'Your Question to AI', gd_ai_btn:'Ask AI', gd_ai_hint:'Requires API Key in Settings + Internet. Stops automatically offline; local assistant still works.',
+    st_general:'General Settings', st_lang:'Language', st_theme:'Theme', st_dark:'Dark', st_light:'Light', st_cur:'Currency', st_company:'Company Name', st_colorblind:'Colorblind Mode', st_off:'Off', st_on:'On', st_presmode:'Default Presentation Mode', st_save:'Save Settings',
+    st_users:'Users & Permissions', st_uname:'Name', st_upin:'PIN', st_urole:'Role', role_admin:'Admin', role_datamanager:'Data Manager', role_analyst:'Analyst', role_viewer:'Viewer', st_add_user:'Add User', st_audit:'Audit Log',
+    st_sync:'Cloud Sync (Supabase)', st_sync_save:'Save', st_sync_test:'Test Connection', st_sync_now:'Sync Now', st_ai:'Artificial Intelligence (Optional)', st_ai_prov:'Provider', st_enc:'Data Encryption', st_enc_pass:'Encryption Password', st_enc_on:'Enable Encryption', st_enc_off:'Disable Encryption', st_backup:'Backup', st_bk_exp:'Export JSON', st_bk_imp:'Import JSON', st_reset:'Reset System',
+    hp_guide_title:'Quick User Guide', hp_demo_title:'Demo Data & Templates', hp_demo_sales:'Load Demo Sales', hp_demo_purch:'Load Demo Purchases', hp_demo_inv:'Load Demo Inventory', hp_demo_acc:'Load Demo Accounting', hp_sb_title:'Supabase Setup Guide (Optional)', hp_about_title:'About Product', hp_about_desc:'Offline-first data analyzer supporting up to 200,000 rows, with smart cleaning, dashboard, 3-scenario forecasting, archive, smart guidance, and PDF/PPTX/Excel export.', hp_dev:'Developer:', hp_ver:'Version:', hp_changelog:'Changelog:',
+    btn_print:'Print', btn_close:'Close'
+  }
+};
+/* END PART 9 */
+/* ==================== STORAGE (IndexedDB + localStorage) ==================== */
+function openDB(){
+  return new Promise((resolve)=>{
+    if(!window.indexedDB){ resolve(null); return; }
+    try{
+      const req=indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded=(e)=>{
+        const d=e.target.result;
+        ['kv','datasets','archive','snapshots','mappings'].forEach(st=>{
+          if(!d.objectStoreNames.contains(st)) d.createObjectStore(st,{keyPath:'id'});
+        });
+      };
+      req.onsuccess=(e)=>{ db=e.target.result; DB_READY=true; resolve(db); };
+      req.onerror=()=>resolve(null);
+    }catch(e){ resolve(null); }
+  });
+}
+function idbPut(store,obj){
+  return new Promise((res)=>{
+    if(!db) return res();
+    try{
+      const tx=db.transaction(store,'readwrite');
+      tx.objectStore(store).put(obj);
+      tx.oncomplete=()=>res(); tx.onerror=()=>res();
+    }catch(e){ res(); }
+  });
+}
+async function saveAll(){
+  let json;
+  try{ json=JSON.stringify(S); }catch(e){ console.warn('save failed', e); return; }
+  try{ localStorage.setItem(LS_KEY, json); }
+  catch(e){ try{ localStorage.removeItem(LS_KEY); }catch(_){} }
+  try{ if(DB_READY) await idbPut('kv',{id:'main', data:json}); }catch(e){ console.warn('save failed', e); }
+}
+function idbLoad(){
+  return new Promise(res=>{
+    if(!db) return res();
+    try{
+      const q=db.transaction('kv').objectStore('kv').get('main');
+      q.onsuccess=()=>{ try{ if(q.result) S=Object.assign(S, JSON.parse(q.result.data)); }catch(e){} res(); };
+      q.onerror=()=>res();
+    }catch(e){ res(); }
+  });
+}
+function loadAll(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){ const d=JSON.parse(raw); if(d) S=Object.assign(S,d); }
+  }catch(e){}
+  if(!S.settings) S.settings={lang:'ar',theme:'dark',cur:'SYP',company:'WASSIM 3D Data Analyzer',colorblind:0,presMode:0};
+  if(!S.users||!S.users.length) S.users=JSON.parse(JSON.stringify(DEFAULT_USERS));
+  if(!S.dataset) S.dataset={id:null,type:'sales',fileName:'',headers:[],rawRows:[],cleanRows:[],mapped:{},profiles:[],cleanLog:[],quality:{score:0,missing:0,dup:0,outliers:0},metrics:{},charts:{},extra:{},createdAt:null};
+  ['datasetsHistory','archive','snapshots','auditLog','cleanUndoStack'].forEach(k=>{ if(!S[k]) S[k]=[]; });
+  if(!S.mappings) S.mappings={};
+  if(!S.sync) S.sync={url:'',key:'',connected:false};
+  if(!S.ai) S.ai={prov:'openai',key:'',model:'gpt-4o-mini'};
+  if(!S.forecast) S.forecast={method:'ma',horizon:6,window:3,base:0,pess:-5,opt:5};
+  if(!S.filters) S.filters={period:'all',from:'',to:'',cat:'',channel:''};
+}
+loadAll();
+
+/* ==================== HELPERS ==================== */
+function toast(msg){ const el=document.getElementById('toast'); if(!el) return; el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2400); }
+function num(n){ return (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2}); }
+function money(n){ n=Number(n)||0; const sym={SYP:'ل.س',USD:'$',EUR:'€',SAR:'ر.س',AED:'د.إ'}[S.settings.cur]||''; return num(n)+' '+sym; }
+function nowDate(){ return new Date().toISOString().slice(0,10); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function t(key){ return (I18N[S.settings.lang]&&I18N[S.settings.lang][key])||key; }
+function closeModal(){ const m=document.getElementById('printModal'); if(m) m.classList.remove('show'); }
+function toggleSide(open){
+  const s=document.getElementById('sideNav'), b=document.getElementById('sideBackdrop');
+  if(!s||!b) return;
+  const willOpen = typeof open==='boolean' ? open : !s.classList.contains('open');
+  s.classList.toggle('open', willOpen);
+  b.classList.toggle('show', willOpen);
+}
+function logAudit(action){
+  if(!S.auditLog) S.auditLog=[];
+  S.auditLog.push({date:new Date().toISOString().slice(0,19), user:(S.currentUser&&S.currentUser.name)||'system', action});
+  if(S.auditLog.length>500) S.auditLog=S.auditLog.slice(-500);
+  saveAll();
+}
+
+/* ==================== I18N & THEME ==================== */
+function applyLang(){
+  const lang=S.settings.lang||'ar';
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  const lb=document.getElementById('langBtn'); if(lb) lb.textContent = lang==='ar' ? 'EN' : 'ع';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    const val=(I18N[lang]&&I18N[lang][key]);
+    if(val!==undefined) el.textContent=val;
+  });
+  const sl=document.getElementById('setLang'); if(sl) sl.value=lang;
+  renderHelpStaticTexts();
+}
+function toggleLang(){ S.settings.lang = (S.settings.lang==='ar') ? 'en' : 'ar'; saveAll(); applyLang(); renderAll(); toast(S.settings.lang==='ar'?'تم التبديل إلى العربية':'Switched to English'); }
+function changeLangSetting(v){ S.settings.lang=v||'ar'; saveAll(); applyLang(); renderAll(); }
+function applyTheme(){
+  const th=S.settings.theme||'dark';
+  document.documentElement.setAttribute('data-theme', th);
+  const tb=document.getElementById('themeBtn'); if(tb) tb.textContent = th==='light' ? '🌙' : '☀️';
+  const st=document.getElementById('setTheme'); if(st) st.value=th;
+}
+function toggleTheme(){ S.settings.theme = (S.settings.theme==='dark') ? 'light' : 'dark'; saveAll(); applyTheme(); }
+function changeThemeSetting(v){ S.settings.theme=v||'dark'; saveAll(); applyTheme(); }
+
+/* ==================== AUTH & PERMISSIONS ==================== */
+function fillLoginUsers(){
+  const sel=document.getElementById('loginUser'); if(!sel) return;
+  sel.innerHTML=(S.users||[]).map(u=>`<option value="${u.id}">${u.name} (${u.role})</option>`).join('');
+}
+function login(){
+  const uidVal=(document.getElementById('loginUser')||{}).value;
+  const pin=(document.getElementById('pinInput')||{}).value||'';
+  const u=(S.users||[]).find(x=>x.id===uidVal)||(S.users||[])[0];
+  if(!u||pin!==u.pin){ toast(t('pin')+' ✕'); return; }
+  S.currentUser={id:u.id,name:u.name,role:u.role}; saveAll();
+  const ls=document.getElementById('loginScreen'); if(ls) ls.style.display='none';
+  const aw=document.getElementById('appWrap'); if(aw) aw.style.display='flex';
+  applyRole(); renderAll(); logAudit('Login: '+u.name);
+}
+function demoLogin(){
+  const u=(S.users||[]).find(x=>x.role==='admin')||{id:'u1',name:'المدير',role:'admin'};
+  S.currentUser={id:u.id,name:u.name,role:u.role}; saveAll();
+  const ls=document.getElementById('loginScreen'); if(ls) ls.style.display='none';
+  const aw=document.getElementById('appWrap'); if(aw) aw.style.display='flex';
+  applyRole(); renderAll();
+}
+function lock(){ const ls=document.getElementById('loginScreen'); if(ls) ls.style.display='flex'; const pi=document.getElementById('pinInput'); if(pi) pi.value=''; }
+function applyRole(){
+  const role=(S.currentUser&&S.currentUser.role)||'admin';
+  const allow=ROLE_PERMS[role]||ROLE_PERMS.admin;
+  document.querySelectorAll('nav button').forEach(b=>{ b.style.display = allow.includes(b.dataset.sec) ? 'flex' : 'none'; });
+}
+function addUser(){
+  const n=(document.getElementById('usName')||{}).value.trim();
+  const pin=(document.getElementById('usPin')||{}).value||'';
+  const role=(document.getElementById('usRole')||{}).value||'viewer';
+  if(!n||pin.length<4){ toast('PIN 4 digits'); return; }
+  S.users.push({id:uid(),name:n,pin,role});
+  const a=document.getElementById('usName'); if(a) a.value='';
+  const b=document.getElementById('usPin'); if(b) b.value='';
+  saveAll(); renderUsers(); fillLoginUsers(); logAudit('Add user: '+n); toast('OK');
+}
+function deleteUser(id){
+  if(id==='u1'){ toast('Admin protected'); return; }
+  if(!confirm('Delete user?')) return;
+  S.users=S.users.filter(u=>u.id!==id);
+  saveAll(); renderUsers(); fillLoginUsers();
+}
+function renderUsers(){
+  const el=document.getElementById('usersTbl'); if(!el) return;
+  el.innerHTML=`<tr><th>#</th><th>${t('st_uname')}</th><th>${t('st_urole')}</th><th></th></tr>`+
+    (S.users||[]).map((u,i)=>`<tr><td>${i+1}</td><td>${u.name}</td><td><span class="tag ok">${u.role}</span></td><td><button class="btn small pink" onclick="deleteUser('${u.id}')">✕</button></td></tr>`).join('');
+}
+function renderAudit(){
+  const el=document.getElementById('auditTbl'); if(!el) return;
+  el.innerHTML=`<tr><th>#</th><th>Date</th><th>User</th><th>Action</th></tr>`+
+    (S.auditLog||[]).slice().reverse().slice(0,80).map((a,i)=>`<tr><td>${i+1}</td><td>${a.date}</td><td>${a.user}</td><td>${a.action}</td></tr>`).join('');
+}
+
+/* ==================== NAVIGATION ==================== */
+function go(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const sec=document.getElementById(id); if(sec) sec.classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const pt=document.getElementById('pageTitle');
+  if(pt){
+    const key = btn ? btn.getAttribute('data-i18n') : '';
+    const label = key ? t(key) : id;
+    pt.innerHTML=`${label} <small>WASSIM 3D Data Analyzer — GEN 5</small>`;
+  }
+  toggleSide(false);
+  renderSection(id);
+}
+/* END PART 10 */
+/* ==================== CSV PARSER & FILE HANDLING ==================== */
+function detectDelimiter(sample){
+  const firstLine = (sample||'').split(/\r?\n/)[0]||'';
+  const counts = { ',':0, ';':0, '\t':0, '|':0 };
+  let inQ=false;
+  for(const ch of firstLine){
+    if(ch==='"') inQ=!inQ;
+    else if(!inQ && ch in counts) counts[ch]++;
+  }
+  let best=',', max=0;
+  for(const k in counts){ if(counts[k]>max){ max=counts[k]; best=k; } }
+  return best;
+}
+function parseCSVText(text){
+  text = (text||'').replace(/^\uFEFF/,'');
+  const delim = detectDelimiter(text);
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for(let i=0; i<text.length; i++){
+    const c = text[i], n = text[i+1];
+    if(inQuotes){
+      if(c==='"' && n==='"'){ field+='"'; i++; }
+      else if(c==='"'){ inQuotes=false; }
+      else field+=c;
+    } else {
+      if(c==='"'){ inQuotes=true; }
+      else if(c===delim){ row.push(field.trim()); field=''; }
+      else if(c==='\n'){ row.push(field.trim()); rows.push(row); row=[]; field=''; }
+      else if(c==='\r'){ /* skip */ }
+      else field+=c;
+    }
+  }
+  if(field.length||row.length){ row.push(field.trim()); rows.push(row); }
+  return rows.filter(r=>r.some(v=>v!==''));
+}
+function readFileAsText(file){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=>{
+      let txt = new TextDecoder('utf-8').decode(r.result);
+      if(txt.includes('\uFFFD')){ try{ txt = new TextDecoder('windows-1256').decode(r.result); }catch(e){} }
+      res(txt);
+    };
+    r.onerror = ()=>rej(r.error);
+    r.readAsArrayBuffer(file);
+  });
+}
+function readFileAsArrayBuffer(file){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=>res(r.result);
+    r.onerror = ()=>rej(r.error);
+    r.readAsArrayBuffer(file);
+  });
+}
+async function handleFiles(event){
+  const files = event && event.target && event.target.files ? Array.from(event.target.files) : [];
+  if(!files.length){ toast('اختر ملفات أولاً'); return; }
+  toast('جاري قراءة الملفات...');
+  try{
+    let allHeaders = null;
+    let allRows = [];
+    const names = [];
+    for(const f of files){
+      names.push(f.name);
+      const lower = f.name.toLowerCase();
+      let rows = [];
+      if(lower.endsWith('.csv') || lower.endsWith('.txt')){
+        const txt = await readFileAsText(f);
+        rows = parseCSVText(txt);
+      } else if(lower.endsWith('.xls')){
+        alert('صيغة xls القديمة غير مدعومة. افتح الملف واحفظه باسم xlsx أو CSV ثم ارفعه.');
+        continue;
+      } else if(lower.endsWith('.xlsx')){
+        const buf = await readFileAsArrayBuffer(f);
+        rows = await parseXLSXBuffer(buf);
+      } else {
+        toast('نوع غير مدعوم: '+f.name);
+        continue;
+      }
+      if(!rows || !rows.length) continue;
+      const hdr = rows[0].map(h=>String(h||'').trim());
+      const dataRows = rows.slice(1);
+      if(!allHeaders) allHeaders = hdr;
+      else {
+        const mapIdx = hdr.map(h=> allHeaders.indexOf(h));
+        const merged = dataRows.map(r=>{
+          const out = new Array(allHeaders.length).fill('');
+          mapIdx.forEach((idx, i)=>{ if(idx>=0) out[idx] = r[i]!==undefined ? r[i] : ''; });
+          return out;
+        });
+        allRows = allRows.concat(merged);
+        continue;
+      }
+      allRows = allRows.concat(dataRows);
+    }
+    if(!allHeaders || !allHeaders.length){ toast('لم يتم العثور على بيانات صالحة'); return; }
+    setRawDataset(allHeaders, allRows, names.join(', '));
+    const fi=document.getElementById('fileInput'); if(fi) fi.value='';
+    toast(`تم تحميل ${allRows.length} صف من ${names.length} ملف`);
+  }catch(err){
+    console.error(err); toast('خطأ في قراءة الملفات');
+  }
+}
+function setRawDataset(headers, rows, fileName){
+  S.dataset = {
+    id: uid(),
+    type: (document.getElementById('dataType')||{}).value || 'auto',
+    fileName: fileName || '',
+    headers: headers,
+    rawRows: rows,
+    cleanRows: rows.map(r=>r.slice()),
+    mapped: {},
+    profiles: [],
+    cleanLog: [],
+    quality: {score:0, missing:0, dup:0, outliers:0},
+    metrics: {}, charts: {}, extra: {},
+    createdAt: new Date().toISOString()
+  };
+  S.cleanUndoStack = [];
+  saveAll();
+  autoDetectDataType();
+  autoSuggestMapping();
+  computeProfiles();
+  computeQuality();
+  renderStartUI();
+  logAudit('Upload: '+fileName+' ('+rows.length+' rows)');
+}
+function renderStartUI(){
+  const pc=document.getElementById('previewCard'); if(pc) pc.style.display='block';
+  const qc=document.getElementById('qualityCard'); if(qc) qc.style.display='block';
+  const mc=document.getElementById('mappingCard'); if(mc) mc.style.display='block';
+  const prc=document.getElementById('profileCard'); if(prc) prc.style.display='block';
+  renderPreview();
+  renderQualityUI();
+  renderMappingUI();
+  renderProfilesUI();
+  renderCleanLogUI();
+}
+function renderPreview(){
+  const tbl=document.getElementById('previewTbl'); if(!tbl) return;
+  const meta=document.getElementById('previewMeta');
+  const rows=S.dataset.cleanRows||[], hdr=S.dataset.headers||[];
+  if(meta) meta.textContent = `${rows.length.toLocaleString()} صف × ${hdr.length} عمود`;
+  let html='<tr><th>#</th>'+hdr.map(h=>`<th>${h||'-'}</th>`).join('')+'</tr>';
+  const limit=Math.min(rows.length, 20);
+  for(let i=0;i<limit;i++){
+    const r=rows[i]||[];
+    html+=`<tr><td>${i+1}</td>`+hdr.map((_,j)=>`<td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r[j]!==undefined?r[j]:''}</td>`).join('')+'</tr>';
+  }
+  tbl.innerHTML=html;
+}
+/* END PART 11 */
+/* ==================== XLSX PARSER (No External Libs) ==================== */
+function xlsxSupported(){
+  return typeof DecompressionStream !== 'undefined' && typeof DOMParser !== 'undefined';
+}
+function readZipEntries(buf){
+  const dv = new DataView(buf);
+  const bytes = new Uint8Array(buf);
+  let eocd = -1;
+  for(let i = bytes.length - 22; i >= 0; i--){
+    if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if(eocd < 0) return {};
+  const cdSize = dv.getUint32(eocd + 12, true);
+  const cdOffset = dv.getUint32(eocd + 16, true);
+  const entries = {};
+  const dec = new TextDecoder('utf-8');
+  let p = cdOffset;
+  const end = cdOffset + cdSize;
+  while(p < end){
+    if(dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const compSize = dv.getUint32(p + 20, true);
+    const uncompSize = dv.getUint32(p + 24, true);
+    const nameLen = dv.getUint16(p + 28, true);
+    const extraLen = dv.getUint16(p + 30, true);
+    const commentLen = dv.getUint16(p + 32, true);
+    const lhOffset = dv.getUint32(p + 42, true);
+    const name = dec.decode(bytes.subarray(p + 46, p + 46 + nameLen));
+    entries[name] = { method, compSize, uncompSize, lhOffset };
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+async function inflateRaw(bytes){
+  if(!xlsxSupported()) throw new Error('NO_DS');
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  const arrBuf = await new Response(stream).arrayBuffer();
+  return new Uint8Array(arrBuf);
+}
+async function extractZipEntry(buf, entry){
+  const dv = new DataView(buf);
+  const bytes = new Uint8Array(buf);
+  const lh = entry.lhOffset;
+  const nameLen = dv.getUint16(lh + 26, true);
+  const extraLen = dv.getUint16(lh + 28, true);
+  const dataStart = lh + 30 + nameLen + extraLen;
+  const dataBytes = bytes.subarray(dataStart, dataStart + entry.compSize);
+  if(entry.method === 0) return dataBytes;
+  if(entry.method === 8) return await inflateRaw(dataBytes);
+  throw new Error('UNSUPPORTED_METHOD_' + entry.method);
+}
+function colFromRef(ref){
+  const letters = String(ref||'').replace(/[0-9]/g,'');
+  let col = 0;
+  for(const ch of letters){ col = col * 26 + (ch.charCodeAt(0) - 64); }
+  return col - 1;
+}
+function parseXMLDoc(text){
+  return new DOMParser().parseFromString(text, 'application/xml');
+}
+async function parseXLSXBuffer(buf){
+  if(!xlsxSupported()){
+    toast('XLSX غير مدعوم في هذا المتصفح — استخدم CSV');
+    return [];
+  }
+  const entries = readZipEntries(buf);
+  if(!Object.keys(entries).length){ toast('ملف XLSX غير صالح'); return []; }
+  let shared = [];
+  if(entries['xl/sharedStrings.xml']){
+    const b = await extractZipEntry(buf, entries['xl/sharedStrings.xml']);
+    const doc = parseXMLDoc(new TextDecoder('utf-8').decode(b));
+    const sis = doc.getElementsByTagName('si');
+    shared = Array.from(sis).map(si=>{
+      const ts = si.getElementsByTagName('t');
+      return Array.from(ts).map(x=>x.textContent||'').join('');
+    });
+  }
+  let sheetEntry = null;
+  for(const k in entries){
+    if(/^xl\/worksheets\/sheet\d+\.xml$/.test(k)){ sheetEntry = entries[k]; break; }
+  }
+  if(!sheetEntry){ toast('لا يوجد شيت'); return []; }
+  const dateStyles = new Set();
+  if(entries['xl/styles.xml']){
+    const st = parseXMLDoc(new TextDecoder('utf-8').decode(await extractZipEntry(buf, entries['xl/styles.xml'])));
+    const custom = {};
+    Array.from(st.getElementsByTagName('numFmt')).forEach(n=>{ custom[n.getAttribute('numFmtId')] = n.getAttribute('formatCode')||''; });
+    const xfs = st.getElementsByTagName('cellXfs')[0];
+    if(xfs) Array.from(xfs.getElementsByTagName('xf')).forEach((x,i)=>{
+      const id = Number(x.getAttribute('numFmtId'));
+      const code = (custom[id]||'').replace(/"[^"]*"|\[[^\]]*\]/g,'');
+      if((id>=14 && id<=17) || id===22 || /[yd]/i.test(code)) dateStyles.add(i);
+    });
+  }
+  const sBytes = await extractZipEntry(buf, sheetEntry);
+  const sDoc = parseXMLDoc(new TextDecoder('utf-8').decode(sBytes));
+  const rowEls = sDoc.getElementsByTagName('row');
+  const out = [];
+  for(const rowEl of rowEls){
+    const cells = rowEl.getElementsByTagName('c');
+    const row = [];
+    for(const c of cells){
+      const ref = c.getAttribute('r') || '';
+      const idx = ref ? colFromRef(ref) : row.length;
+      const t = c.getAttribute('t');
+      let val = '';
+      if(t === 's'){
+        const v = c.getElementsByTagName('v')[0];
+        const si = v ? Number(v.textContent) : -1;
+        val = shared[si] !== undefined ? shared[si] : '';
+      } else if(t === 'inlineStr'){
+        const is = c.getElementsByTagName('is')[0];
+        val = is ? Array.from(is.getElementsByTagName('t')).map(x=>x.textContent||'').join('') : '';
+      } else {
+        const v = c.getElementsByTagName('v')[0];
+        val = v ? (v.textContent || '') : '';
+        if(val!=='' && (!t || t==='n') && dateStyles.has(Number(c.getAttribute('s')))) val = serialToISO(Number(val));
+      }
+      row[idx] = val;
+    }
+    for(let j = 0; j < row.length; j++){ if(row[j] === undefined) row[j] = ''; }
+    out.push(row);
+  }
+  return out.filter(r => r.some(v => v !== '' && v !== null && v !== undefined));
+}
+/* END PART 12 */
+/* ==================== DATA TYPE & MAPPING (Part 13) ==================== */
+const DT_FIELDS = {
+  sales: ['date','orderId','customer','product','category','channel','qty','price','discount','tax','amount','cost','profit','status','payment'],
+  purchases: ['date','orderId','supplier','product','category','qty','price','tax','amount','warehouse','status'],
+  inventory: ['code','name','category','warehouse','qty','cost','price','minStock','unit','batch'],
+  accounting: ['date','accountCode','accountName','debit','credit','balance','branch','costCenter','ref','docType']
+};
+const DT_KEYWORDS = {
+  sales:['sale','order','invoice','customer','channel','revenue','مبيع','عميل','فاتورة','قناة','إيراد'],
+  purchases:['purchase','supplier','vendor','شراء','مورد','طلب'],
+  inventory:['sku','stock','warehouse','inventory','مخزون','مستودع','صنف'],
+  accounting:['account','debit','credit','journal','ledger','مدين','دائن','حساب','قيد','دفتر']
+};
+const FIELD_LABELS = {
+  date:'التاريخ', orderId:'رقم الطلب', customer:'العميل', product:'المنتج', category:'الفئة', channel:'القناة',
+  qty:'الكمية', price:'السعر', discount:'الخصم', tax:'الضريبة', amount:'الإجمالي', cost:'التكلفة', profit:'الربح',
+  status:'الحالة', payment:'طريقة الدفع', supplier:'المورد', warehouse:'المستودع', code:'الكود', name:'الاسم',
+  minStock:'حد إعادة الطلب', unit:'الوحدة', batch:'الدفعة', accountCode:'كود الحساب', accountName:'اسم الحساب',
+  debit:'مدين', credit:'دائن', balance:'الرصيد', branch:'الفرع', costCenter:'مركز التكلفة', ref:'المرجع', docType:'نوع المستند'
+};
+
+const AR_SYNONYMS = {
+  date:['تاريخ','تاريخ الفاتورة','تاريخ الطلب','تاريخ القيد','order date','invoice date'],
+  orderId:['رقم الفاتورة','رقم الطلب','فاتورة','order','invoice','order id','invoice no'],
+  customer:['عميل','زبون','اسم العميل','اسم الزبون','client','partner'],
+  supplier:['مورد','اسم المورد','vendor'],
+  product:['منتج','صنف','مادة','اسم المادة','اسم الصنف','اسم المنتج','item'],
+  category:['فئة','تصنيف','مجموعة','القسم'],
+  channel:['قناة','قناة البيع','مصدر البيع'],
+  qty:['كمية','العدد','quantity'],
+  price:['سعر','سعر الوحدة','سعر البيع','الافرادي','unit price'],
+  discount:['خصم','حسم'],
+  tax:['ضريبة','vat'],
+  amount:['اجمالي','الاجمالي','المبلغ','القيمة','المجموع','صافي المبلغ','total'],
+  cost:['تكلفة','كلفة','اجمالي التكلفة'],
+  profit:['ربح','الربح'],
+  status:['حالة'],
+  payment:['طريقة الدفع','الدفع'],
+  warehouse:['مستودع','مخزن'],
+  code:['كود','رمز','رقم المادة','sku'],
+  name:['اسم المادة','اسم الصنف','الاسم','المادة','الصنف'],
+  minStock:['حد الطلب','الحد الادنى','حد اعادة الطلب'],
+  unit:['وحدة'],
+  accountCode:['رمز الحساب','رقم الحساب','كود الحساب','code'],
+  accountName:['اسم الحساب','الحساب','account'],
+  debit:['مدين'],
+  credit:['دائن'],
+  balance:['رصيد'],
+  branch:['فرع'],
+  costCenter:['مركز الكلفة','مركز التكلفة'],
+  ref:['مرجع','البيان','reference']
+};
+
+function autoDetectDataType(){
+  const cur=(document.getElementById('dataType')||{}).value||'auto';
+  if(cur!=='auto'){ S.dataset.type=cur; return cur; }
+  const hdr=(S.dataset.headers||[]).join(' ').toLowerCase();
+  let best='sales', bestScore=0;
+  for(const tp in DT_KEYWORDS){
+    let sc=0; DT_KEYWORDS[tp].forEach(kw=>{ if(hdr.includes(kw)) sc++; });
+    if(sc>bestScore){ bestScore=sc; best=tp; }
+  }
+  S.dataset.type=best;
+  saveAll();
+  return best;
+}
+function reDetectType(){
+  const dt=document.getElementById('dataType'); if(dt) dt.value='auto';
+  autoDetectDataType(); autoSuggestMapping(); renderMappingUI();
+  toast('Type: '+S.dataset.type);
+}
+function autoSuggestMapping(){
+  const hdr=S.dataset.headers||[];
+  const fields=DT_FIELDS[S.dataset.type]||DT_FIELDS.sales;
+  const norm=x=>String(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\s_\-]+/g,' ').trim().replace(/(^| )ال/g,'$1');
+  const normalized=hdr.map(norm);
+  const cand=[];
+  fields.forEach((f,fi)=>{
+    const names=[f.replace(/([a-z])([A-Z])/g,'$1 $2'), FIELD_LABELS[f]||f].concat(AR_SYNONYMS[f]||[]).map(norm);
+    normalized.forEach((h,i)=>{
+      if(!h) return;
+      let sc=0;
+      names.forEach(n=>{
+        if(h===n) sc=Math.max(sc,100);
+        else if(n.length>2 && (' '+h+' ').includes(' '+n+' ')) sc=Math.max(sc,60+Math.min(n.length,30));
+      });
+      if(sc) cand.push({f,fi,i,sc});
+    });
+  });
+  cand.sort((a,b)=>b.sc-a.sc||a.fi-b.fi);
+  const map={}, used=new Set();
+  fields.forEach(f=>map[f]=null);
+  cand.forEach(c=>{ if(map[c.f]===null && !used.has(c.i)){ map[c.f]=c.i; used.add(c.i); } });
+  S.dataset.mapped=map;
+  saveAll();
+}
+function renderMappingUI(){
+  const el=document.getElementById('mappingList'); if(!el) return;
+  const hdr=S.dataset.headers||[];
+  const fields=DT_FIELDS[S.dataset.type]||DT_FIELDS.sales;
+  el.innerHTML=fields.map(f=>{
+    const cur=S.dataset.mapped[f];
+    const opts=`<option value="">— تجاهل —</option>`+hdr.map((h,i)=>`<option value="${i}" ${cur===i?'selected':''}>${h||('عمود '+(i+1))}</option>`).join('');
+    return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="min-width:130px;font-weight:700">${FIELD_LABELS[f]||f}</span><select data-field="${f}" onchange="updateMapping('${f}',this.value)" style="max-width:280px">${opts}</select></div>`;
+  }).join('');
+}
+function updateMapping(field,val){ S.dataset.mapped[field]=val===''?null:Number(val); saveAll(); }
+function saveMappingTemplate(){
+  const nm=(document.getElementById('mapTplName')||{}).value.trim();
+  if(!nm){ toast('Enter template name'); return; }
+  const key=(S.dataset.type||'sales')+'::'+nm;
+  S.mappings[key]={type:S.dataset.type,name:nm,headers:S.dataset.headers.slice(),map:Object.assign({},S.dataset.mapped)};
+  saveAll();
+  const tt=document.getElementById('mapTplName'); if(tt) tt.value='';
+  renderMappingTemplates();
+  toast('Template saved');
+}
+function renderMappingTemplates(){
+  const sel=document.getElementById('mapTemplate'); if(!sel) return;
+  const cur=sel.value;
+  sel.innerHTML=`<option value="">— بدون قالب —</option>`+Object.keys(S.mappings||{}).map(k=>`<option value="${k}">${S.mappings[k].name} (${S.mappings[k].type})</option>`).join('');
+  if(cur) sel.value=cur;
+}
+function loadMappingTemplate(){
+  const sel=document.getElementById('mapTemplate'); if(!sel||!sel.value) return;
+  const tpl=S.mappings[sel.value]; if(!tpl) return;
+  const hdr=S.dataset.headers||[];
+  const newMap={};
+  for(const f in tpl.map){
+    const oldName=(tpl.headers||[])[tpl.map[f]];
+    const idx=hdr.indexOf(oldName);
+    newMap[f]=idx>=0?idx:null;
+  }
+  S.dataset.mapped=newMap;
+  renderMappingUI();
+  toast('Template applied');
+}
+function applyMappingAndClean(){
+  if(!(S.dataset.headers||[]).length){ toast('Upload a file first'); return; }
+  runAutoClean();
+}
+document.getElementById('mapTemplate')?.addEventListener('change', loadMappingTemplate);
+document.getElementById('dataType')?.addEventListener('change', ()=>{ autoDetectDataType(); autoSuggestMapping(); renderMappingUI(); });
+/* END PART 13 */
+/* ==================== PROFILING & QUALITY (Part 14) ==================== */
+function detectColType(values){
+  const sample = values.filter(v=>v!=='' && v!==null && v!==undefined).slice(0,200);
+  if(!sample.length) return 'empty';
+  let numCount=0, dateCount=0;
+  sample.forEach(v=>{
+    const s=String(v).replace(/[,،\s]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    if(s!=='' && !isNaN(Number(s))) numCount++;
+    if(!isNaN(Date.parse(v))) dateCount++;
+  });
+  const p=Math.max(numCount,dateCount)/sample.length;
+  if(p<0.7) return 'text';
+  return numCount>=dateCount ? 'number' : 'date';
+}
+function parseNumber(val){
+  if(val===null||val===undefined||val==='') return NaN;
+  let s=String(val).trim();
+  s=s.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  s=s.replace(/[٠-٩]/g,'').replace(/[,،\s]/g,'').replace(/[^\d.\-]/g,'');
+  const n=Number(s);
+  return isNaN(n)?NaN:n;
+}
+function computeProfiles(){
+  const hdr=S.dataset.headers||[];
+  const rows=S.dataset.cleanRows||[];
+  S.dataset.profiles=hdr.map((h,i)=>{
+    const vals=rows.map(r=>r[i]);
+    const type=detectColType(vals);
+    const nonEmpty=vals.filter(v=>v!==''&&v!==null&&v!==undefined);
+    const blanks=vals.length-nonEmpty.length;
+    const uniq=new Set(nonEmpty.map(v=>String(v))).size;
+    let min=null,max=null,avg=null;
+    if(type==='number'){
+      const nums=nonEmpty.map(parseNumber).filter(n=>!isNaN(n));
+      if(nums.length){ min=nums.reduce((a,b)=>b<a?b:a); max=nums.reduce((a,b)=>b>a?b:a); avg=nums.reduce((a,b)=>a+b,0)/nums.length; }
+    }
+    return {name:h||('عمود '+(i+1)), type, blanks, uniq, total:vals.length, min, max, avg, samples:nonEmpty.slice(0,3)};
+  });
+  saveAll();
+}
+function computeQuality(){
+  const hdr=S.dataset.headers||[];
+  const rows=S.dataset.cleanRows||[];
+  let missing=0;
+  rows.forEach(r=>hdr.forEach((_,i)=>{ if(r[i]===''||r[i]===null||r[i]===undefined) missing++; }));
+  const seen=new Set(); let dup=0;
+  rows.forEach(r=>{ const k=r.join('§'); if(seen.has(k)) dup++; else seen.add(k); });
+  let outliers=0;
+  (S.dataset.profiles||[]).forEach((p,i)=>{
+    if(p.type!=='number') return;
+    const nums=rows.map(r=>parseNumber(r[i])).filter(n=>!isNaN(n)).sort((a,b)=>a-b);
+    if(nums.length<10) return;
+    const q1=nums[Math.floor(nums.length*0.25)], q3=nums[Math.floor(nums.length*0.75)];
+    const iqr=q3-q1;
+    if(iqr===0) return;
+    const lo=q1-1.5*iqr, hi=q3+1.5*iqr;
+    nums.forEach(n=>{ if(n<lo||n>hi) outliers++; });
+  });
+  const totalCells=Math.max(1, rows.length*hdr.length);
+  const score=Math.max(0, Math.min(100, 100 - (missing/totalCells)*100 - (dup/Math.max(1,rows.length))*50 - (outliers/Math.max(1,totalCells))*50));
+  S.dataset.quality={score:Math.round(score), missing, dup, outliers};
+  saveAll();
+}
+function renderQualityUI(){
+  const q=S.dataset.quality||{score:0,missing:0,dup:0,outliers:0};
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('qScoreVal', q.score+'%');
+  set('qMissingVal', num(q.missing));
+  set('qDupVal', num(q.dup));
+  set('qOutVal', num(q.outliers));
+  const bar=document.getElementById('qualityBar'); if(bar) bar.style.width=q.score+'%';
+  const sc=document.getElementById('qScoreVal'); if(sc) sc.className = q.score>=80?'c-green':q.score>=60?'c-yellow':'c-red';
+}
+function renderProfilesUI(){
+  const tbl=document.getElementById('profileTbl'); if(!tbl) return;
+  const hdr=`<tr><th>#</th><th>العمود</th><th>النوع</th><th>فراغ</th><th>فريد</th><th>أدنى</th><th>أعلى</th><th>المتوسط</th><th>عينة</th></tr>`;
+  tbl.innerHTML = hdr + (S.dataset.profiles||[]).map((p,i)=>`<tr>
+    <td>${i+1}</td>
+    <td style="text-align:start"><b>${p.name}</b></td>
+    <td><span class="tag ${p.type==='number'?'ok':p.type==='date'?'warn':'ok'}">${p.type}</span></td>
+    <td class="${p.blanks>0?'c-yellow':''}">${num(p.blanks)}</td>
+    <td>${num(p.uniq)}</td>
+    <td>${p.min!==null?num(p.min):'-'}</td>
+    <td>${p.max!==null?num(p.max):'-'}</td>
+    <td>${p.avg!==null?num(p.avg):'-'}</td>
+    <td style="font-size:10px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${(p.samples||[]).join(' | ')}</td>
+  </tr>`).join('');
+}
+function renderCleanLogUI(){
+  const el=document.getElementById('cleanLogCard'); const tbl=document.getElementById('cleanLogTbl');
+  const log=S.dataset.cleanLog||[];
+  if(el) el.style.display = log.length ? 'block' : 'none';
+  if(!tbl) return;
+  tbl.innerHTML=`<tr><th>#</th><th>العملية</th><th>التفاصيل</th></tr>`+
+    log.map((l,i)=>`<tr><td>${i+1}</td><td>${l.action}</td><td>${l.details||''}</td></tr>`).join('');
+}
+/* END PART 14 */
+/* ==================== AUTO CLEAN & UNDO (Part 15) ==================== */
+function normalizeDigits(str){
+  return String(str||'').replace(/[٠-٩]/g, d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g, d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+}
+function normalizeCell(val){
+  if(val===null||val===undefined) return '';
+  let s = normalizeDigits(val);
+  s = String(s).replace(/\s+/g,' ').trim();
+  return s;
+}
+function addCleanLog(action, details){
+  if(!S.dataset.cleanLog) S.dataset.cleanLog=[];
+  S.dataset.cleanLog.push({date:new Date().toISOString().slice(0,19), action, details:details||''});
+}
+function pushCleanUndo(){
+  if(!S.cleanUndoStack) S.cleanUndoStack=[];
+  const snapshot = (S.dataset.cleanRows||[]).map(r=>r.slice());
+  S.cleanUndoStack.push(snapshot);
+  if(S.cleanUndoStack.length>3) S.cleanUndoStack.shift();
+}
+function undoClean(){
+  if(!S.cleanUndoStack || !S.cleanUndoStack.length){ toast('لا يوجد إجراء للتراجع'); return; }
+  S.dataset.cleanRows = S.cleanUndoStack.pop();
+  S.dataset.cleanLog = (S.dataset.cleanLog||[]).slice(0, -1);
+  computeProfiles(); computeQuality();
+  saveAll(); renderStartUI();
+  if(typeof recomputeMetrics === 'function') recomputeMetrics();
+  toast('تم التراجع');
+}
+function runAutoClean(){
+  if(!(S.dataset.rawRows||[]).length && !(S.dataset.cleanRows||[]).length){
+    toast('لا توجد بيانات للتنظيف'); return;
+  }
+  pushCleanUndo();
+  const hdr = S.dataset.headers||[];
+  let rows = (S.dataset.cleanRows||S.dataset.rawRows||[]).map(r=>r.map(normalizeCell));
+  let changedCells = 0;
+  rows.forEach((r,ri)=>r.forEach((c,ci)=>{
+    const orig = (S.dataset.rawRows&&S.dataset.rawRows[ri]) ? String(S.dataset.rawRows[ri][ci]||'') : '';
+    if(c !== orig.trim()) changedCells++;
+  }));
+  addCleanLog('توحيد النصوص والأرقام', `تم تطبيع ${changedCells} خلية (إزالة الفراغات وتوحيد الأرقام)`);
+
+  const seen = new Set();
+  const uniqueRows = [];
+  let dupCount = 0;
+  rows.forEach(r=>{
+    const key = r.join('§');
+    if(seen.has(key)){ dupCount++; }
+    else { seen.add(key); uniqueRows.push(r); }
+  });
+  rows = uniqueRows;
+  if(dupCount>0) addCleanLog('حذف التكرار', `تم حذف ${dupCount} صف مكرر`);
+
+  S.dataset.cleanRows = rows;
+  computeProfiles();
+  computeQuality();
+  saveAll();
+  renderStartUI();
+  if(typeof recomputeMetrics === 'function') recomputeMetrics();
+  logAudit('Auto clean: '+rows.length+' rows');
+  toast(`تم التنظيف: ${rows.length} صف نهائي`);
+}
+/* END PART 15 */
+/* ==================== METRICS & AGGREGATIONS (Part 16) ==================== */
+function serialToISO(n){ return new Date(Date.UTC(1899,11,30) + Math.floor(n)*86400000).toISOString().slice(0,10); }
+function localISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function toISODate(v){
+  const s = normalizeDigits(v).trim();
+  const p = (y,m,d)=> y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  let x = s.match(/^(\d{4})[\-\/.](\d{1,2})[\-\/.](\d{1,2})/);
+  if(x) return p(x[1],x[2],x[3]);
+  x = s.match(/^(\d{1,2})[\-\/.](\d{1,2})[\-\/.](\d{4})/);
+  if(x){ let d=+x[1], m=+x[2]; if(m>12){ const k=d; d=m; m=k; } return p(x[3],m,d); }
+  if(/^\d{5}(\.\d+)?$/.test(s) && +s>30000 && +s<80000) return serialToISO(+s);
+  return s.slice(0,10);
+}
+function getColIndex(field){
+  const idx = (S.dataset.mapped||{})[field];
+  return (idx===null||idx===undefined) ? -1 : idx;
+}
+function getCell(row, field){
+  const i = getColIndex(field);
+  if(i<0) return '';
+  return field==='date' ? toISODate(row[i]) : row[i];
+}
+function getNum(row, field){
+  const v = getCell(row, field);
+  const n = parseNumber(v);
+  return isNaN(n) ? 0 : n;
+}
+function getFilteredRows(){
+  const rows = S.dataset.cleanRows || [];
+  const f = S.filters || {};
+  const dt = S.dataset.type || 'sales';
+  const dateIdx = getColIndex('date');
+  const catIdx = getColIndex('category');
+  const chIdx = getColIndex('channel');
+
+  let fromDate = f.from || '';
+  let toDate = f.to || '';
+  if(f.period && f.period !== 'all'){
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    if(f.period === 'today'){ fromDate = toDate = localISO(now); }
+    else if(f.period === 'week'){ const s = new Date(now); s.setDate(d-6); fromDate=localISO(s); toDate=localISO(now); }
+    else if(f.period === 'month'){ const s = new Date(y, m, 1); fromDate=localISO(s); toDate=localISO(now); }
+    else if(f.period === 'quarter'){ const q = Math.floor(m/3)*3; const s = new Date(y, q, 1); fromDate=localISO(s); toDate=localISO(now); }
+    else if(f.period === 'year'){ fromDate = `${y}-01-01`; toDate = `${y}-12-31`; }
+  }
+  return rows.filter(r=>{
+    if(dateIdx>=0 && (fromDate || toDate)){
+      const d = toISODate(r[dateIdx]||'');
+      if(fromDate && d < fromDate) return false;
+      if(toDate && d > toDate) return false;
+    }
+    if(catIdx>=0 && f.cat && String(r[catIdx]||'') !== f.cat) return false;
+    if(chIdx>=0 && f.channel && String(r[chIdx]||'') !== f.channel) return false;
+    return true;
+  });
+}
+function recomputeMetrics(){
+  if(!(S.dataset.cleanRows||[]).length){ S.dataset.metrics={}; return; }
+  const type = S.dataset.type || 'sales';
+  const rows = getFilteredRows();
+  const metrics = {type, rowsCount: rows.length};
+
+  if(type === 'sales'){
+    let revenue=0, cost=0, qty=0;
+    const customers = new Set();
+    rows.forEach(r=>{
+      const amt = getNum(r,'amount') || (getNum(r,'qty') * getNum(r,'price'));
+      revenue += amt;
+      cost += getNum(r,'cost') || 0;
+      qty += getNum(r,'qty') || 0;
+      const c = getCell(r,'customer'); if(c) customers.add(c);
+    });
+    metrics.revenue = revenue;
+    metrics.sales = qty;
+    metrics.profit = revenue - cost;
+    metrics.customers = customers.size;
+  } else if(type === 'purchases'){
+    let amount=0, qty=0;
+    const suppliers = new Set();
+    rows.forEach(r=>{ amount += getNum(r,'amount')||(getNum(r,'qty')*getNum(r,'price')); qty+=getNum(r,'qty'); const s=getCell(r,'supplier'); if(s) suppliers.add(s); });
+    metrics.revenue = amount; metrics.sales = qty; metrics.profit = 0; metrics.customers = suppliers.size;
+  } else if(type === 'inventory'){
+    let value=0, qty=0; const items=new Set(); let low=0;
+    rows.forEach(r=>{ const q=getNum(r,'qty'); const c=getNum(r,'cost'); value += q*c; qty += q; const n=getCell(r,'name')||getCell(r,'code'); if(n) items.add(n); if(q <= getNum(r,'minStock')) low++; });
+    metrics.revenue = value; metrics.sales = qty; metrics.profit = 0; metrics.customers = items.size; metrics.lowStock = low;
+  } else {
+    let debit=0, credit=0;
+    rows.forEach(r=>{ debit += getNum(r,'debit'); credit += getNum(r,'credit'); });
+    metrics.revenue = debit; metrics.sales = credit; metrics.profit = debit-credit; metrics.customers = 0;
+  }
+  S.dataset.metrics = metrics;
+  S.dataset.charts = {
+    byDate: aggregateByDate(rows),
+    byCategory: aggregateByKey(rows, 'category', getAmountField(type)),
+    byChannel: aggregateByKey(rows, 'channel', getAmountField(type)),
+    topProducts: aggregateByKey(rows, 'product', getAmountField(type), 5, true),
+    recent: rows.slice(-6).reverse().map(r=>({
+      date: getCell(r,'date'), customer: getCell(r,'customer')||getCell(r,'supplier'),
+      amount: getNum(r, getAmountField(type)), status: getCell(r,'status')||'Completed'
+    }))
+  };
+  saveAll();
+}
+function getAmountField(type){
+  if(type==='sales'||type==='purchases') return 'amount';
+  if(type==='inventory') return 'qty';
+  return 'debit';
+}
+function aggregateByDate(rows){
+  const map = {};
+  rows.forEach(r=>{
+    const d = String(getCell(r,'date')||'').slice(0,10);
+    if(!d) return;
+    const amt = getNum(r, getAmountField(S.dataset.type||'sales'));
+    map[d] = (map[d]||0) + amt;
+  });
+  return Object.keys(map).sort().map(d=>({date:d, value:map[d]}));
+}
+function aggregateByKey(rows, field, amountField, limit, isProduct){
+  const map = {};
+  rows.forEach(r=>{
+    const k = String(getCell(r, field)||'').trim();
+    if(!k) return;
+    const amt = getNum(r, amountField);
+    if(!map[k]) map[k] = {name:k, value:0, qty:0};
+    map[k].value += amt;
+    map[k].qty += getNum(r,'qty') || 0;
+  });
+  const arr = Object.values(map).sort((a,b)=>b.value-a.value);
+  return limit ? arr.slice(0,limit) : arr;
+}
+/* END PART 16 */
+/* ==================== CHARTS ENGINE (Part 17) ==================== */
+function drawLineChart(canvas, data, opts){
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = (canvas.clientWidth||600) * 2;
+  const H = canvas.height = (canvas.clientHeight||220) * 2;
+  ctx.clearRect(0,0,W,H);
+  const padL = 60, padR = 30, padT = 30, padB = 40;
+  if(!data || !data.length){
+    ctx.fillStyle='rgba(143,179,217,.6)';
+    ctx.font='28px Segoe UI'; ctx.textAlign='center';
+    ctx.fillText('—', W/2, H/2);
+    return;
+  }
+  const vals = data.map(d=>Number(d.value)||0);
+  const maxV = Math.max(1, ...vals);
+  ctx.strokeStyle='rgba(0,242,254,.18)'; ctx.lineWidth=2;
+  for(let i=0;i<=4;i++){
+    const y = padT + (H-padT-padB)*i/4;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W-padR, y); ctx.stroke();
+  }
+  const step = (W-padL-padR)/Math.max(1, data.length-1);
+  const points = data.map((d,i)=>({
+    x: padL + i*step,
+    y: padT + (H-padT-padB) - (Number(d.value)||0)/maxV * (H-padT-padB),
+    v: Number(d.value)||0, label: d.date || ''
+  }));
+  const grad = ctx.createLinearGradient(0, padT, 0, H-padB);
+  grad.addColorStop(0, 'rgba(0,242,254,0.35)');
+  grad.addColorStop(1, 'rgba(0,242,254,0.02)');
+  ctx.beginPath(); ctx.moveTo(points[0].x, H-padB);
+  points.forEach(p=>ctx.lineTo(p.x, p.y));
+  ctx.lineTo(points[points.length-1].x, H-padB); ctx.closePath();
+  ctx.fillStyle = grad; ctx.fill();
+  ctx.beginPath();
+  points.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle='#00f2fe'; ctx.lineWidth=5;
+  ctx.shadowColor='#00f2fe'; ctx.shadowBlur=20; ctx.stroke(); ctx.shadowBlur=0;
+  points.forEach(p=>{
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI*2);
+    ctx.fillStyle='#00ff88'; ctx.fill();
+    ctx.strokeStyle='#0a1e4d'; ctx.lineWidth=2; ctx.stroke();
+  });
+  if(opts && opts.showLabels){
+    ctx.fillStyle='rgba(143,179,217,.8)';
+    ctx.font='16px Segoe UI'; ctx.textAlign='center';
+    data.forEach((d,i)=>{
+      if(i%Math.ceil(data.length/7)===0){
+        const lbl = String(d.date||'').slice(5);
+        ctx.fillText(lbl, padL + i*step, H-12);
+      }
+    });
+  }
+  const last = points[points.length-1];
+  ctx.fillStyle='#a855f7';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(last.x-60, last.y-45, 120, 32, 8) : ctx.rect(last.x-60, last.y-45, 120, 32);
+  ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='bold 17px Segoe UI'; ctx.textAlign='center';
+  ctx.fillText(num(last.v), last.x, last.y-22);
+}
+
+function drawDonutSVG(svgId, data, centerVal, centerLabel){
+  const svg=document.getElementById(svgId); if(!svg) return;
+  const colors=['#a855f7','#38bdf8','#10b981','#facc15','#ff2a85','#00f2fe'];
+  if(!data || !data.length){ svg.innerHTML='<circle cx="21" cy="21" r="15.9" fill="transparent" stroke="rgba(255,255,255,.08)" stroke-width="6"/>'; return; }
+  const total = data.reduce((a,b)=>a+(Number(b.value)||0),0)||1;
+  let off=0, html='';
+  data.forEach((d,i)=>{
+    const pct=(Number(d.value)||0)/total*100;
+    const C=99.9, dash=pct*C/100;
+    html+=`<circle cx="21" cy="21" r="15.9" fill="transparent" stroke="${colors[i%colors.length]}" stroke-width="6" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${-off*C/100}" transform="rotate(-90 21 21)" style="filter:drop-shadow(0 0 2px ${colors[i%colors.length]})"/>`;
+    off+=pct;
+  });
+  svg.innerHTML=`<circle cx="21" cy="21" r="15.9" fill="transparent" stroke="rgba(255,255,255,.06)" stroke-width="6"/>`+html;
+  const cv=document.getElementById(centerVal); if(cv) cv.textContent=num(total);
+  const cl=document.getElementById(centerLabel); if(cl) cl.textContent='';
+  return {total, data, colors};
+}
+
+function drawBarChart(canvas, curData, prevData){
+  const c=document.getElementById(canvas); if(!c) return;
+  const ctx=c.getContext('2d');
+  const W=c.width=(c.clientWidth||600)*2;
+  const H=c.height=(c.clientHeight||220)*2;
+  ctx.clearRect(0,0,W,H);
+  const padL=60, padR=30, padT=30, padB=50;
+  const maxV=Math.max(1, ...curData.map(d=>d.value), ...prevData.map(d=>d.value));
+  ctx.strokeStyle='rgba(0,242,254,.18)'; ctx.lineWidth=2;
+  for(let i=0;i<=4;i++){ const y=padT+(H-padT-padB)*i/4; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke(); }
+  const n=curData.length;
+  const step=(W-padL-padR)/Math.max(1,n);
+  const bw=step*0.35;
+  curData.forEach((d,i)=>{
+    const x=padL+i*step+step*0.15;
+    const bh=(d.value/maxV)*(H-padT-padB);
+    const y=H-padB-bh;
+    ctx.fillStyle='#a855f7';
+    ctx.fillRect(x, y, bw, bh);
+    const x2=x+bw+4;
+    const bh2=(prevData[i].value/maxV)*(H-padT-padB);
+    const y2=H-padB-bh2;
+    ctx.fillStyle='#38bdf8';
+    ctx.fillRect(x2, y2, bw, bh2);
+  });
+  ctx.fillStyle='rgba(143,179,217,.8)';
+  ctx.font='16px Segoe UI'; ctx.textAlign='center';
+  curData.forEach((d,i)=>{
+    ctx.fillText(String(d.label||'').slice(0,3), padL+i*step+step*0.5, H-14);
+  });
+}
+/* END PART 17 */
+/* ==================== DASHBOARD RENDERER (Part 18) ==================== */
+function fillDashFilters(){
+  const catIdx = getColIndex('category');
+  const chIdx  = getColIndex('channel');
+  const rows   = S.dataset.cleanRows || [];
+  const cats = new Set(), chs = new Set();
+  rows.forEach(r=>{
+    if(catIdx>=0){ const c=String(r[catIdx]||'').trim(); if(c) cats.add(c); }
+    if(chIdx>=0){ const c=String(r[chIdx]||'').trim(); if(c) chs.add(c); }
+  });
+  const selC=document.getElementById('filterCatD'), selCh=document.getElementById('filterChannelD');
+  if(selC){ const cur=S.filters.cat||''; selC.innerHTML=`<option value="">${t('f_all')}</option>`+[...cats].sort().map(c=>`<option value="${c}">${c}</option>`).join(''); selC.value=cur; }
+  if(selCh){ const cur=S.filters.channel||''; selCh.innerHTML=`<option value="">${t('f_all')}</option>`+[...chs].sort().map(c=>`<option value="${c}">${c}</option>`).join(''); selCh.value=cur; }
+}
+function applyDashFilter(){
+  S.filters.period=(document.getElementById('filterPeriod')||{}).value||'all';
+  S.filters.from=(document.getElementById('filterFrom')||{}).value||'';
+  S.filters.to=(document.getElementById('filterTo')||{}).value||'';
+  S.filters.cat=(document.getElementById('filterCatD')||{}).value||'';
+  S.filters.channel=(document.getElementById('filterChannelD')||{}).value||'';
+  saveAll(); recomputeMetrics(); renderDashboard();
+}
+function resetDashFilters(){
+  S.filters={period:'all',from:'',to:'',cat:'',channel:''};
+  ['filterPeriod','filterFrom','filterTo','filterCatD','filterChannelD'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value = id==='filterPeriod'?'all':''; });
+  saveAll(); recomputeMetrics(); renderDashboard(); toast('تم إعادة تعيين الفلاتر');
+}
+function renderDashboard(){
+  if(!(S.dataset.cleanRows||[]).length){
+    ['kpiSalesVal','kpiRevVal','kpiProfitVal','kpiCustVal'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='0'; });
+    const rl=document.getElementById('recentOrdersTbl'); if(rl) rl.innerHTML='<tr><td style="color:var(--muted)">ارفع بيانات أولاً</td></tr>';
+    return;
+  }
+  const m = S.dataset.metrics || {};
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('kpiSalesVal', num(m.sales||0));
+  set('kpiRevVal', money(m.revenue||0));
+  set('kpiProfitVal', (S.dataset.type==='sales' && getColIndex('cost')<0) ? '—' : money(m.profit||0));
+  set('kpiCustVal', num(m.customers||0));
+  ['kpiSalesChg','kpiRevChg','kpiProfitChg','kpiCustChg'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='—'; });
+
+  const ch = S.dataset.charts || {};
+  drawLineChart(document.getElementById('chartRevenueTrend'), ch.byDate||[], {showLabels:true});
+  const rtd=document.getElementById('revTrendHint'); if(rtd) rtd.textContent=`عدد النقاط الزمنية: ${(ch.byDate||[]).length}`;
+  drawDonutSVG('donutChannels', ch.byChannel||[], 'donutCenterVal', 'donut_sales');
+  const lgC=document.getElementById('legendChannels');
+  if(lgC){
+    const palette=['#a855f7','#38bdf8','#10b981','#facc15','#ff2a85'];
+    const total=(ch.byChannel||[]).reduce((a,b)=>a+b.value,0)||1;
+    lgC.innerHTML=(ch.byChannel||[]).slice(0,5).map((d,i)=>{
+      const pct=((d.value/total)*100).toFixed(1);
+      return `<div><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${palette[i%palette.length]};margin-inline-end:6px"></b>${d.name} <b style="color:var(--cyan)">${pct}%</b></div>`;
+    }).join('')||'—';
+  }
+  renderMonthComparison(ch);
+  renderTopProducts(ch.topProducts||[]);
+  drawDonutSVG('donutCategories', ch.byCategory||[], 'donutCatTotal');
+  const lgCat=document.getElementById('legendCategories');
+  if(lgCat){
+    const palette=['#a855f7','#38bdf8','#10b981','#facc15','#ff2a85'];
+    const total=(ch.byCategory||[]).reduce((a,b)=>a+b.value,0)||1;
+    lgCat.innerHTML=(ch.byCategory||[]).slice(0,6).map((d,i)=>{
+      const pct=((d.value/total)*100).toFixed(1);
+      return `<div><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${palette[i%palette.length]};margin-inline-end:6px"></b>${d.name} <b style="color:var(--cyan)">${pct}%</b></div>`;
+    }).join('')||'—';
+  }
+  renderRecentOrders(ch.recent||[]);
+  renderExtraByType(m, ch);
+  renderQuickInsights(m, ch);
+  const fs=document.getElementById('filterSummary');
+  if(fs){
+    const f=S.filters;
+    fs.textContent=`${t('f_period')}: ${t('f_'+f.period)||f.period} • ${t('f_from')}: ${f.from||'—'} • ${t('f_to')}: ${f.to||'—'} • ${t('f_cat')}: ${f.cat||t('f_all')} • ${t('f_channel')}: ${f.channel||t('f_all')} • ${m.rowsCount||0} صف`;
+  }
+}
+function renderMonthComparison(ch){
+  const byDate=ch.byDate||[];
+  const months={};
+  byDate.forEach(d=>{ const m=String(d.date||'').slice(0,7); if(m) months[m]=(months[m]||0)+d.value; });
+  const keys=Object.keys(months).sort().slice(-6);
+  const cur = keys.map(k=>({label:k.slice(5), value:months[k]}));
+  const prev = keys.map(k=>{ let y=Number(k.slice(0,4)), mm=Number(k.slice(5))-1; if(!mm){ mm=12; y--; } const mk=`${y}-${String(mm).padStart(2,'0')}`; return {label:k.slice(5), value:months[mk]||0}; });
+  drawBarChart('chartMonthCmp', cur, prev);
+}
+function renderTopProducts(list){
+  const el=document.getElementById('topProductsList'); if(!el) return;
+  if(!list.length){ el.innerHTML='<span style="color:var(--muted)">—</span>'; return; }
+  const total=list.reduce((a,b)=>a+b.value,0)||1;
+  const colors=['#a855f7','#38bdf8','#10b981','#facc15','#ff2a85'];
+  el.innerHTML=list.slice(0,5).map((d,i)=>{
+    const pct=(d.value/total)*100;
+    return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span><b>${d.name}</b></span><span>${num(d.qty||0)} • <b class="c-cyan">${pct.toFixed(1)}%</b></span></div><div style="height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:3px"><div style="height:100%;width:${pct}%;background:${colors[i%colors.length]};border-radius:999px"></div></div></div>`;
+  }).join('');
+}
+function renderRecentOrders(rows){
+  const el=document.getElementById('recentOrdersTbl'); if(!el) return;
+  const badge=(s)=>{ const st=String(s||'').toLowerCase(); if(st.includes('complete')||st.includes('done')) return '<span class="tag ok">Completed</span>'; if(st.includes('process')) return '<span class="tag warn">Processing</span>'; if(st.includes('ship')) return '<span class="tag ok">Shipped</span>'; return `<span class="tag">${s||'-'}</span>`; };
+  el.innerHTML=`<tr><th>#</th><th>${t('f_period').includes('Period')?'Date':'التاريخ'}</th><th>${t('kpi_customers')?'Customer':'العميل'}</th><th>${t('kpi_rev')?'Amount':'المبلغ'}</th><th>${t('kpi_profit')?'Status':'الحالة'}</th></tr>`+
+    (rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.date||'-'}</td><td>${r.customer||'-'}</td><td>${money(r.amount||0)}</td><td>${badge(r.status)}</td></tr>`).join(''):`<tr><td colspan="5" style="color:var(--muted)">—</td></tr>`);
+}
+function renderExtraByType(m, ch){
+  const box=document.getElementById('dashExtraCharts'); const titleEl=document.getElementById('extraChartTitle'); const sumEl=document.getElementById('extraSummary');
+  if(!box) return;
+  const tp=S.dataset.type||'sales';
+  if(tp==='sales'){ box.style.display='none'; return; }
+  box.style.display='grid';
+  if(titleEl) titleEl.textContent = tp==='inventory'?'حركة المخزون':tp==='purchases'?'حركة المشتريات':'توزيع المحاسبة';
+  const data = tp==='accounting'? (ch.byCategory||[]).map(c=>({date:c.name, value:c.value})) : (ch.byDate||[]);
+  drawLineChart(document.getElementById('chartExtra'), data, {showLabels:true});
+  if(sumEl) sumEl.innerHTML=`<div>عدد الصفوف: <b>${m.rowsCount||0}</b></div><div>الإجمالي: <b class="c-cyan">${money(m.revenue||0)}</b></div><div>${tp==='inventory'?('نواقص: <b class="c-red">'+(m.lowStock||0)+'</b>'):''}</div>`;
+}
+function renderQuickInsights(m, ch){
+  const el=document.getElementById('quickInsights'); if(!el) return;
+  const byDate=ch.byDate||[];
+  const best=byDate.length?byDate.reduce((a,b)=>b.value>a.value?b:a):null;
+  const first=byDate[0], last=byDate[byDate.length-1];
+  const trend=first&&last&&first.value>0?(((last.value-first.value)/first.value)*100).toFixed(1):'0';
+  el.innerHTML=`
+    <div><div style="font-size:10.5px;color:var(--muted)">أفضل يوم</div><div style="font-weight:900" class="c-cyan">${best?(best.date+' • '+money(best.value)):'—'}</div></div>
+    <div><div style="font-size:10.5px;color:var(--muted)">الاتجاه</div><div style="font-weight:900" class="${Number(trend)>=0?'c-green':'c-red'}">${trend}%</div></div>
+    <div><div style="font-size:10.5px;color:var(--muted)">عدد الفئات</div><div style="font-weight:900">${(ch.byCategory||[]).length}</div></div>
+    <div><div style="font-size:10.5px;color:var(--muted)">عدد القنوات</div><div style="font-weight:900">${(ch.byChannel||[]).length}</div></div>`;
+}
+/* END PART 18 */
+/* ==================== FORECAST ENGINE (Part 19) ==================== */
+function aggregateMonthly(){
+  const rows = getFilteredRows();
+  const map = {};
+  rows.forEach(r=>{
+    const d = String(getCell(r,'date')||'').slice(0,7);
+    if(!d) return;
+    const amt = getNum(r, getAmountField(S.dataset.type||'sales'));
+    map[d] = (map[d]||0) + amt;
+  });
+  return Object.keys(map).sort().map(k=>({date:k, value:map[k]}));
+}
+function forecastMA(values, windowSize, horizon){
+  const out=[]; const w=Math.max(2,windowSize||3);
+  let series=values.slice();
+  for(let i=0;i<horizon;i++){
+    const slice=series.slice(-w);
+    const avg=slice.length?slice.reduce((a,b)=>a+b,0)/slice.length:0;
+    out.push(avg); series.push(avg);
+  }
+  return out;
+}
+function forecastLinear(values, horizon){
+  const n=values.length; if(n<2) return new Array(horizon).fill(values[0]||0);
+  const xs=values.map((_,i)=>i), ys=values;
+  const mx=xs.reduce((a,b)=>a+b,0)/n, my=ys.reduce((a,b)=>a+b,0)/n;
+  let num_=0, den=0;
+  for(let i=0;i<n;i++){ num_+=(xs[i]-mx)*(ys[i]-my); den+=(xs[i]-mx)*(xs[i]-mx); }
+  const slope=den?num_/den:0, intercept=my-slope*mx;
+  const out=[];
+  for(let i=0;i<horizon;i++) out.push(Math.max(0, slope*(n+i)+intercept));
+  return out;
+}
+function forecastExp(values, alpha, horizon){
+  alpha=alpha||0.4;
+  if(!values.length) return new Array(horizon).fill(0);
+  let s=values[0];
+  for(let i=1;i<values.length;i++) s=alpha*values[i]+(1-alpha)*s;
+  const out=[]; for(let i=0;i<horizon;i++) out.push(s);
+  return out;
+}
+function runForecastCore(){
+  const hist=aggregateMonthly();
+  if(!hist.length) return {hist:[], periods:[], base:[], pess:[], opt:[]};
+  const vals=hist.map(h=>h.value);
+  const method=S.forecast.method||'ma';
+  const hz=S.forecast.horizon||6;
+  const win=S.forecast.window||3;
+  let base;
+  if(method==='linear') base=forecastLinear(vals,hz);
+  else if(method==='exp') base=forecastExp(vals,0.4,hz);
+  else base=forecastMA(vals,win,hz);
+  const baseG=Number(S.forecast.base)||0, pessG=Number(S.forecast.pess)||-5, optG=Number(S.forecast.opt)||5;
+  const periods=[]; const last=hist[hist.length-1].date;
+  let y=Number(last.slice(0,4)), m=Number(last.slice(5,7));
+  for(let i=1;i<=hz;i++){ m++; if(m>12){ m=1; y++; } periods.push(`${y}-${String(m).padStart(2,'0')}`); }
+  const baseAdj=base.map(v=>v*(1+baseG/100));
+  const pess=base.map(v=>v*(1+pessG/100));
+  const opt=base.map(v=>v*(1+optG/100));
+  return {hist, periods, base:baseAdj, pess, opt};
+}
+function renderForecast(){
+  S.forecast.method=(document.getElementById('fcMethod')||{}).value||'ma';
+  S.forecast.horizon=Number((document.getElementById('fcHorizon')||{}).value)||6;
+  S.forecast.window=Number((document.getElementById('fcWindow')||{}).value)||3;
+  S.forecast.base=Number((document.getElementById('fcBaseGrowth')||{}).value)||0;
+  S.forecast.pess=Number((document.getElementById('fcPessGrowth')||{}).value)||-5;
+  S.forecast.opt=Number((document.getElementById('fcOptGrowth')||{}).value)||5;
+  saveAll();
+  const fc=runForecastCore();
+  const hist=fc.hist.map(h=>h.value);
+  const allLabels=[...fc.hist.map(h=>h.date), ...fc.periods];
+  if(!hist.length){
+  const c=document.getElementById('chartForecast'); if(c){ const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); }
+  ['fcPessCard','fcBaseCard','fcOptCard'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML='<span style="color:var(--muted)">ارفع بيانات أولاً</span>'; });
+  return;
+}
+  const histSeries=[...hist, ...new Array(fc.periods.length).fill(null)];
+  const baseSeries=[...new Array(hist.length-1).fill(null), hist[hist.length-1]||0, ...fc.base];
+  const pessSeries=[...new Array(hist.length-1).fill(null), hist[hist.length-1]||0, ...fc.pess];
+  const optSeries=[...new Array(hist.length-1).fill(null), hist[hist.length-1]||0, ...fc.opt];
+  drawForecastChart(allLabels, histSeries, baseSeries, pessSeries, optSeries);
+  const sum=(arr)=>arr.reduce((a,b)=>a+b,0);
+  const card=(id,arr,color)=>{ const el=document.getElementById(id); if(!el) return; el.innerHTML=`<div>إجمالي متوقع: <b class="${color}">${money(sum(arr))}</b></div><div>المتوسط الشهري: <b>${money(arr.length?sum(arr)/arr.length:0)}</b></div><div>أعلى شهر: <b>${money(Math.max(...arr,0))}</b></div><div>أدنى شهر: <b>${money(Math.min(...arr,0))}</b></div>`; };
+  card('fcPessCard',fc.pess,'c-yellow'); card('fcBaseCard',fc.base,'c-green'); card('fcOptCard',fc.opt,'c-purple');
+  renderForecastTable(fc);
+  renderForecastAccuracy(hist);
+  renderWhatIf(fc);
+  saveAll();
+}
+function drawForecastChart(labels, histS, baseS, pessS, optS){
+  const c=document.getElementById('chartForecast'); if(!c) return;
+  const ctx=c.getContext('2d');
+  const W=c.width=(c.clientWidth||600)*2, H=c.height=(c.clientHeight||260)*2;
+  ctx.clearRect(0,0,W,H);
+  const pad=50, padL=60;
+  const all=[...histS,...baseS,...pessS,...optS].filter(v=>v!==null&&!isNaN(v));
+  const max=Math.max(1,...all);
+  ctx.strokeStyle='rgba(0,242,254,.18)'; ctx.lineWidth=2;
+  for(let i=0;i<=4;i++){ const y=pad+(H-2*pad)*i/4; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-pad,y); ctx.stroke(); }
+  const n=labels.length||1;
+  const step=(W-padL-pad)/Math.max(1,n-1);
+  const drawLine=(arr,color)=>{ ctx.beginPath(); let started=false; arr.forEach((v,i)=>{ if(v===null||v===undefined) return; const x=padL+i*step, y=H-pad-(v/max)*(H-2*pad); if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y); }); ctx.strokeStyle=color; ctx.lineWidth=4; ctx.stroke(); };
+  drawLine(histS,'#00f2fe'); drawLine(pessS,'#facc15'); drawLine(baseS,'#00ff88'); drawLine(optS,'#a855f7');
+}
+function renderForecastTable(fc){
+  const el=document.getElementById('forecastTable'); if(!el) return;
+  el.innerHTML=`<tr><th>#</th><th>الفترة</th><th>متحفظ</th><th>أساسي</th><th>متفائل</th></tr>`+
+    fc.periods.map((p,i)=>`<tr><td>${i+1}</td><td>${p}</td><td class="c-yellow">${money(fc.pess[i])}</td><td class="c-green">${money(fc.base[i])}</td><td class="c-purple">${money(fc.opt[i])}</td></tr>`).join('');
+}
+function renderForecastAccuracy(hist){
+  const el=document.getElementById('fcAccuracy'); if(!el) return;
+  if(hist.length<6){ el.innerHTML='<span style="color:var(--muted)">تحتاج 6 أشهر على الأقل لقياس الدقة</span>'; return; }
+  const split=Math.max(2,Math.floor(hist.length*0.7));
+  const train=hist.slice(0,split), test=hist.slice(split);
+  const pred=forecastMA(train, S.forecast.window||3, test.length);
+  let absErr=0;
+  test.forEach((t,i)=>{ absErr+=Math.abs((t.value||0)-(pred[i]||0)); });
+  const meanTest=test.reduce((a,b)=>a+b.value,0)/Math.max(1,test.length);
+  const mape=meanTest? (absErr/test.length)/meanTest*100 : 0;
+  el.innerHTML=`<div>عدد الأشهر في التدريب: <b>${train.length}</b></div><div>عدد الأشهر في الاختبار: <b>${test.length}</b></div><div>MAPE: <b class="${mape<15?'c-green':mape<30?'c-yellow':'c-red'}">${mape.toFixed(1)}%</b></div>`;
+}
+function renderWhatIf(fc){
+  const el=document.getElementById('fcWhatIf'); if(!el) return;
+  const baseTotal=fc.base.reduce((a,b)=>a+b,0);
+  const optTotal=fc.opt.reduce((a,b)=>a+b,0);
+  const pessTotal=fc.pess.reduce((a,b)=>a+b,0);
+  el.innerHTML=`<div>إذا نمت المبيعات 10%: <b class="c-green">${money(baseTotal*1.1)}</b></div><div>إذا انخفضت 10%: <b class="c-red">${money(baseTotal*0.9)}</b></div><div>الفرق بين المتحفظ والمتفائل: <b class="c-yellow">${money(optTotal-pessTotal)}</b></div>`;
+}
+function exportForecastCSV(){
+  const fc=runForecastCore();
+  if(!fc.periods.length){ toast('لا توجد بيانات'); return; }
+  let csv='Period,Pessimistic,Base,Optimistic\n';
+  fc.periods.forEach((p,i)=>{ csv+=`${p},${fc.pess[i]},${fc.base[i]},${fc.opt[i]}\n`; });
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='forecast_'+nowDate()+'.csv'; a.click();
+  toast('تم تصدير CSV');
+}
+/* END PART 19 */
+/* ==================== SMART ARCHIVE ENGINE (Part 20) ==================== */
+function createSnapshot(label){
+  if(!(S.dataset && (S.dataset.cleanRows||[]).length)) return null;
+  const snap = {
+    id: uid(), label: label||('لقطة '+nowDate()),
+    date: new Date().toISOString(),
+    headers: (S.dataset.headers||[]).slice(),
+    cleanRows: (S.dataset.cleanRows||[]).map(r=>r.slice()),
+    type: S.dataset.type||'sales',
+    mapped: Object.assign({}, S.dataset.mapped||{}),
+    profiles: JSON.parse(JSON.stringify(S.dataset.profiles||[])),
+    quality: Object.assign({}, S.dataset.quality||{}),
+    metrics: Object.assign({}, S.dataset.metrics||{}),
+    charts: JSON.parse(JSON.stringify(S.dataset.charts||{})),
+    fileName: S.dataset.fileName||''
+  };
+  if(!S.snapshots) S.snapshots=[];
+  S.snapshots.push(snap);
+  saveAll();
+  renderArchiveSnapshots();
+  return snap;
+}
+function saveArchiveSession(){
+  if(!(S.dataset && (S.dataset.cleanRows||[]).length)){ toast('ارفع وحلل بيانات أولاً'); return; }
+  const name=(document.getElementById('arSessionName')||{}).value.trim() || ('جلسة '+nowDate());
+  const notes=(document.getElementById('arSessionNotes')||{}).value.trim();
+  const snap = createSnapshot(name);
+  const m=S.dataset.metrics||{};
+  const session = {
+    id: uid(), name, notes,
+    date: new Date().toISOString(),
+    type: S.dataset.type||'sales',
+    rows: (S.dataset.cleanRows||[]).length,
+    fileName: S.dataset.fileName||'',
+    quality: Object.assign({}, S.dataset.quality||{}),
+    revenue: m.revenue||0, sales: m.sales||0, profit: m.profit||0, customers: m.customers||0,
+    snapshotId: snap?snap.id:null
+  };
+  if(!S.archive) S.archive=[];
+  S.archive.push(session);
+  const nEl=document.getElementById('arSessionName'); if(nEl) nEl.value='';
+  const noEl=document.getElementById('arSessionNotes'); if(noEl) noEl.value='';
+  saveAll(); renderArchiveSessions(); fillArchiveSelects();
+  logAudit('Archive session: '+name);
+  toast('تم حفظ الجلسة في الأرشيف');
+}
+function renderArchiveSessions(){
+  const tbl=document.getElementById('archiveSessionsTbl'); if(!tbl) return;
+  const q=((document.getElementById('arSearchInput')||{}).value||'').toLowerCase();
+  const from=(document.getElementById('arFromInput')||{}).value||'';
+  const to=(document.getElementById('arToInput')||{}).value||'';
+  const list=(S.archive||[]).filter(s=>{
+    if(q && !(s.name||'').toLowerCase().includes(q) && !(s.notes||'').toLowerCase().includes(q)) return false;
+    const d=(s.date||'').slice(0,10);
+    if(from && d<from) return false;
+    if(to && d>to) return false;
+    return true;
+  });
+  tbl.innerHTML=`<tr><th>#</th><th>الجلسة</th><th>التاريخ</th><th>النوع</th><th>الصفوف</th><th>الإيراد</th><th>جودة</th><th>إجراء</th></tr>`+
+    (list.length ? list.slice().reverse().map((s,i)=>`<tr>
+      <td>${i+1}</td><td><b>${s.name}</b><div style="font-size:10px;color:var(--muted)">${s.fileName||''}</div></td>
+      <td>${(s.date||'').slice(0,10)}</td><td>${s.type}</td><td>${num(s.rows||0)}</td>
+      <td class="c-cyan">${money(s.revenue||0)}</td><td>${s.quality&&s.quality.score?s.quality.score+'%':'-'}</td>
+      <td><button class="btn small green" onclick="openArchiveSession('${s.id}')">فتح</button> <button class="btn small pink" onclick="deleteArchiveSession('${s.id}')">✕</button></td>
+    </tr>`).join('') : `<tr><td colspan="8" style="color:var(--muted)">—</td></tr>`);
+}
+function deleteArchiveSession(id){
+  if(!confirm('حذف الجلسة؟')) return;
+  S.archive=(S.archive||[]).filter(s=>s.id!==id);
+  saveAll(); renderArchiveSessions(); fillArchiveSelects(); toast('تم الحذف');
+}
+function resetArchiveFilters(){
+  ['arSearchInput','arFromInput','arToInput'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  renderArchiveSessions();
+}
+function openArchiveSession(id){
+  const s=(S.archive||[]).find(x=>x.id===id); if(!s){ toast('غير موجودة'); return; }
+  const snap=(S.snapshots||[]).find(x=>x.id===s.snapshotId);
+  if(!snap){ toast('لا توجد لقطة للاستعادة'); return; }
+  restoreSnapshotData(snap);
+  toast('تم فتح الجلسة: '+s.name);
+}
+function compareArchiveSessions(){
+  const aId=(document.getElementById('arCmpA')||{}).value;
+  const bId=(document.getElementById('arCmpB')||{}).value;
+  const a=(S.archive||[]).find(x=>x.id===aId), b=(S.archive||[]).find(x=>x.id===bId);
+  const el=document.getElementById('arCompareResult'); if(!el) return;
+  if(!a||!b){ el.innerHTML='اختر جلستين للمقارنة'; return; }
+  const diff=(x,y)=>{ const d=(Number(x)||0)-(Number(y)||0); return `<span class="${d>=0?'c-green':'c-red'}">${d>=0?'+':''}${num(d)}</span>`; };
+  el.innerHTML=`<table><tr><th>المؤشر</th><th>${a.name}</th><th>${b.name}</th><th>الفرق</th></tr>
+    <tr><td>الإيراد</td><td>${money(a.revenue)}</td><td>${money(b.revenue)}</td><td>${diff(a.revenue,b.revenue)}</td></tr>
+    <tr><td>المبيعات (كمية)</td><td>${num(a.sales)}</td><td>${num(b.sales)}</td><td>${diff(a.sales,b.sales)}</td></tr>
+    <tr><td>الربح</td><td>${money(a.profit)}</td><td>${money(b.profit)}</td><td>${diff(a.profit,b.profit)}</td></tr>
+    <tr><td>العملاء</td><td>${num(a.customers)}</td><td>${num(b.customers)}</td><td>${diff(a.customers,b.customers)}</td></tr>
+    <tr><td>جودة البيانات</td><td>${(a.quality||{}).score||0}%</td><td>${(b.quality||{}).score||0}%</td><td>${diff((a.quality||{}).score||0,(b.quality||{}).score||0)}</td></tr></table>`;
+}
+function fillArchiveSelects(){
+  const opts=(S.archive||[]).map(s=>`<option value="${s.id}">${s.name} — ${(s.date||'').slice(0,10)}</option>`).join('');
+  const a=document.getElementById('arCmpA'), b=document.getElementById('arCmpB');
+  if(a){ const cur=a.value; a.innerHTML=opts||'<option value="">—</option>'; if(cur) a.value=cur; }
+  if(b){ const cur=b.value; b.innerHTML=opts||'<option value="">—</option>'; if(cur) b.value=cur; }
+}
+function exportArchiveJSON(){
+  const data={archive:S.archive||[], snapshots:S.snapshots||[]};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='WASSIM3D_archive_'+nowDate()+'.json'; a.click();
+  toast('تم تصدير الأرشيف JSON');
+}
+function importArchiveJSON(e){
+  const f=e.target.files?.[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(d.archive) S.archive=(S.archive||[]).concat(d.archive);
+      if(d.snapshots) S.snapshots=(S.snapshots||[]).concat(d.snapshots);
+      saveAll(); renderArchiveSessions(); renderArchiveSnapshots(); fillArchiveSelects();
+      toast('تم استيراد الأرشيف');
+    }catch(err){ toast('ملف غير صالح'); }
+  };
+  r.readAsText(f);
+  e.target.value='';
+}
+function restoreSnapshotData(snap){
+  S.dataset={
+    id: snap.id, type: snap.type||'sales', fileName: snap.fileName||'',
+    headers: snap.headers||[], rawRows: (snap.cleanRows||[]).map(r=>r.slice()),
+    cleanRows: (snap.cleanRows||[]).map(r=>r.slice()),
+    mapped: Object.assign({}, snap.mapped||{}),
+    profiles: JSON.parse(JSON.stringify(snap.profiles||[])),
+    cleanLog: [], quality: Object.assign({}, snap.quality||{}),
+    metrics: Object.assign({}, snap.metrics||{}),
+    charts: JSON.parse(JSON.stringify(snap.charts||{})),
+    extra: {}, createdAt: snap.date
+  };
+  saveAll(); recomputeMetrics(); renderAll();
+  const nav=document.querySelector('nav button[data-sec="dashboard"]');
+  go('dashboard', nav);
+}
+function renderArchiveSnapshots(){
+  const tbl=document.getElementById('archiveSnapshotsTbl'); if(!tbl) return;
+  const list=S.snapshots||[];
+  tbl.innerHTML=`<tr><th>#</th><th>العنوان</th><th>التاريخ</th><th>النوع</th><th>الصفوف</th><th>إجراء</th></tr>`+
+    (list.length ? list.slice().reverse().map((s,i)=>`<tr>
+      <td>${i+1}</td><td>${s.label}</td><td>${(s.date||'').slice(0,10)}</td><td>${s.type}</td>
+      <td>${num((s.cleanRows||[]).length)}</td>
+      <td><button class="btn small green" onclick="restoreSnapshot('${s.id}')">استعادة</button> <button class="btn small pink" onclick="deleteSnapshot('${s.id}')">✕</button></td>
+    </tr>`).join('') : `<tr><td colspan="6" style="color:var(--muted)">—</td></tr>`);
+}
+function restoreSnapshot(id){ const s=(S.snapshots||[]).find(x=>x.id===id); if(!s) return; restoreSnapshotData(s); toast('تم استعادة اللقطة'); }
+function deleteSnapshot(id){ if(!confirm('حذف اللقطة؟')) return; S.snapshots=(S.snapshots||[]).filter(x=>x.id!==id); saveAll(); renderArchiveSnapshots(); }
+function createSnapshotManual(){ const s=createSnapshot('لقطة يدوية '+nowDate()); if(s) toast('تم إنشاء لقطة'); }
+/* END PART 20 */
+/* ==================== SMART GUIDANCE ENGINE (Part 21) ==================== */
+function runSmartInsights(){
+  if(!(S.dataset.cleanRows||[]).length){ toast('ارفع بيانات أولاً'); return; }
+  recomputeMetrics();
+  const m=S.dataset.metrics||{};
+  const ch=S.dataset.charts||{};
+  const byDate=ch.byDate||[];
+  const insights=[];
+
+  insights.push(`📊 حجم البيانات: <b>${num(m.rowsCount||0)}</b> صف — جودة البيانات: <b>${(S.dataset.quality||{}).score||0}%</b>.`);
+  if((m.revenue||0)>0) insights.push(`💰 إجمالي الإيراد: <b class="c-cyan">${money(m.revenue)}</b> — الربح: <b class="c-green">${money(m.profit||0)}</b> (هامش ${((m.profit/Math.max(1,m.revenue))*100).toFixed(1)}%).`);
+  if(byDate.length>=2){
+    const first=byDate[0], last=byDate[byDate.length-1];
+    const trend=first.value>0 ? ((last.value-first.value)/first.value*100) : 0;
+    insights.push(`📈 الاتجاه الزمني: من ${money(first.value)} (${first.date}) إلى ${money(last.value)} (${last.date}) = <b class="${trend>=0?'c-green':'c-red'}">${trend.toFixed(1)}%</b>.`);
+    const best=byDate.reduce((a,b)=>b.value>a.value?b:a);
+    insights.push(`🏆 أفضل يوم: <b>${best.date}</b> بمبلغ <b class="c-green">${money(best.value)}</b>.`);
+  }
+  if((ch.byCategory||[]).length){
+    const top=ch.byCategory[0];
+    const totalCat=ch.byCategory.reduce((a,b)=>a+b.value,0)||1;
+    insights.push(`🏷️ أكبر فئة: <b>${top.name}</b> بقيمة ${money(top.value)} (${(top.value/totalCat*100).toFixed(1)}% من الإجمالي).`);
+    if(top.value/totalCat > 0.4) insights.push(`⚠️ تنبيه: تركز عالٍ في فئة واحدة (${top.name}) — يوصى بتنويع المصادر.`);
+  }
+  if((ch.byChannel||[]).length) insights.push(`📡 أفضل قناة: <b>${ch.byChannel[0].name}</b> بقيمة ${money(ch.byChannel[0].value)}.`);
+  if((ch.topProducts||[]).length) insights.push(`🛍️ المنتج الأعلى: <b>${ch.topProducts[0].name}</b> (كمية: ${num(ch.topProducts[0].qty||0)}).`);
+  const q=S.dataset.quality||{};
+  if((q.missing||0)>0) insights.push(`🧹 توجد <b class="c-yellow">${num(q.missing)}</b> خلية فارغة — قابلة للتنظيف.`);
+  if((q.dup||0)>0) insights.push(`♻️ يوجد <b class="c-pink">${num(q.dup)}</b> صف مكرر.`);
+  if((q.outliers||0)>0) insights.push(`🚨 يوجد <b class="c-red">${num(q.outliers)}</b> قيمة شاذة (Outliers) تحتاج مراجعة.`);
+  if(S.dataset.type==='inventory' && (m.lowStock||0)>0) insights.push(`📦 <b class="c-red">${num(m.lowStock)}</b> صنف تحت حد إعادة الطلب.`);
+
+  const el=document.getElementById('gdInsightsList');
+  if(el) el.innerHTML = insights.length ? insights.map(x=>`<div style="padding:6px 0;border-bottom:1px dashed var(--border)">${x}</div>`).join('') : '<span style="color:var(--muted)">لا توجد رؤى بعد.</span>';
+  renderExecutiveSummary(m, ch);
+  renderAlerts(q, m, ch);
+  toast('تم توليد الرؤى الذكية');
+}
+function renderExecutiveSummary(m, ch){
+  const el=document.getElementById('gdExecSummary'); if(!el) return;
+  const byDate=ch.byDate||[];
+  const trend=byDate.length>=2 && byDate[0].value>0 ? ((byDate[byDate.length-1].value-byDate[0].value)/byDate[0].value*100).toFixed(1) : '0';
+  el.innerHTML=`
+    <div><b>التاريخ:</b> ${nowDate()}</div>
+    <div><b>نوع البيانات:</b> ${S.dataset.type||'-'}</div>
+    <div><b>عدد الصفوف:</b> ${num(m.rowsCount||0)}</div>
+    <div><b>الإيراد الكلي:</b> <span class="c-cyan">${money(m.revenue||0)}</span></div>
+    <div><b>الربح الصافي:</b> <span class="c-green">${money(m.profit||0)}</span></div>
+    <div><b>عدد العملاء/الموردين:</b> ${num(m.customers||0)}</div>
+    <div><b>اتجاه الأداء:</b> <span class="${Number(trend)>=0?'c-green':'c-red'}">${trend}%</span></div>
+    <div style="margin-top:8px;padding:8px;background:rgba(0,242,254,.06);border-radius:10px;font-size:11.5px">التوصية العامة: ${Number(trend)>=0?'الحفاظ على الزخم مع مراقبة التكاليف.':'مراجعة أسباب الانخفاض وتفعيل خطة تحسين.'}</div>`;
+}
+function renderAlerts(q, m, ch){
+  const el=document.getElementById('gdAlerts'); if(!el) return;
+  const alerts=[];
+  if((q.score||0)<60) alerts.push(`🔴 جودة البيانات منخفضة (${q.score}%) — ابدأ بالتنظيف.`);
+  else if((q.score||0)<80) alerts.push(`🟡 جودة البيانات متوسطة (${q.score}%) — يمكن تحسينها.`);
+  if((q.dup||0)>10) alerts.push(`♻️ تكرار مرتفع: ${num(q.dup)} صف — استخدم تنظيف التكرار.`);
+  if((q.outliers||0)>20) alerts.push(`🚨 قيم شاذة كثيرة: ${num(q.outliers)} — راجعها قبل الاعتماد على النتائج.`);
+  if(S.dataset.type==='inventory' && (m.lowStock||0)>0) alerts.push(`📦 ${num(m.lowStock)} صنف سينفد — أعد الطلب فوراً.`);
+  if((ch.byCategory||[]).length && ch.byCategory[0].value > (ch.byCategory.reduce((a,b)=>a+b.value,0)||1)*0.6)
+    alerts.push(`⚠️ أكثر من 60% من الإيراد في فئة واحدة — تنويع المنتجات يقلل المخاطر.`);
+  if(!alerts.length) alerts.push(`✅ لا توجد تنبيهات حرجة حالياً — الأداء مستقر.`);
+  el.innerHTML = alerts.map(a=>`<div style="padding:5px 0">${a}</div>`).join('');
+}
+function askLocalAssistant(){
+  const q=((document.getElementById('gdAskInput')||{}).value||'').toLowerCase().trim();
+  const ans=document.getElementById('gdAskAnswer'); if(!ans) return;
+  if(!q){ ans.innerHTML='<span style="color:var(--muted)">اكتب سؤالاً...</span>'; return; }
+  if(!(S.dataset.cleanRows||[]).length){ ans.innerHTML='<span class="c-red">ارفع بيانات أولاً.</span>'; return; }
+  const m=S.dataset.metrics||{}; const ch=S.dataset.charts||{};
+  let res='';
+  if(/ربح|profit/.test(q)) res=`صافي الربح الحالي: <b class="c-green">${money(m.profit||0)}</b>.`;
+  else if(/إيراد|revenue|مبيعات/.test(q)) res=`إجمالي الإيراد: <b class="c-cyan">${money(m.revenue||0)}</b> — كمية المبيعات: <b>${num(m.sales||0)}</b>.`;
+  else if(/عميل|customer|مورد/.test(q)) res=`عدد العملاء/الموردين: <b>${num(m.customers||0)}</b>.`;
+  else if(/أفضل|أكبر|top/.test(q) && (ch.topProducts||[]).length) res=`الأفضل: <b>${ch.topProducts[0].name}</b> بقيمة <b class="c-cyan">${money(ch.topProducts[0].value)}</b>.`;
+  else if(/فئة|category/.test(q) && (ch.byCategory||[]).length) res=`أكبر فئة: <b>${ch.byCategory[0].name}</b> (${money(ch.byCategory[0].value)}).`;
+  else if(/قناة|channel/.test(q) && (ch.byChannel||[]).length) res=`أكبر قناة: <b>${ch.byChannel[0].name}</b> (${money(ch.byChannel[0].value)}).`;
+  else if(/جودة|quality/.test(q)) res=`جودة البيانات: <b>${(S.dataset.quality||{}).score||0}%</b>.`;
+  else if(/تاريخ|date|يوم/.test(q) && (ch.byDate||[]).length){
+    const best=ch.byDate.reduce((a,b)=>b.value>a.value?b:a);
+    res=`أفضل يوم: <b>${best.date}</b> بمبلغ <b class="c-cyan">${money(best.value)}</b>.`;
+  }
+  else res=`لم أفهم السؤال. جرّب: "كم الربح؟"، "أفضل منتج؟"، "جودة البيانات؟"`;
+  ans.innerHTML=res;
+}
+function renderAskSuggestions(){
+  const el=document.getElementById('gdSuggestions'); if(!el) return;
+  const sg=['كم الربح؟','ما أكبر فئة؟','أفضل منتج؟','جودة البيانات؟','أفضل يوم؟'];
+  el.innerHTML='اقتراحات: '+sg.map(s=>`<button class="btn small" onclick="document.getElementById('gdAskInput').value='${s}';askLocalAssistant();">${s}</button>`).join(' ');
+}
+/* ==================== WASSIM ERP IMPORT (Part 21) ==================== */
+function importFromERP(){ const el=document.getElementById('erpImportFile'); if(el) el.click(); }
+function handleERPImport(e){
+  const f=e.target.files?.[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      const sales=data.sales||[];
+      if(!sales.length){ toast('الملف لا يحتوي على مبيعات'); return; }
+      const headers=['date','orderId','customer','product','category','channel','qty','price','discount','tax','amount','cost','profit','status','payment'];
+      const rows=sales.map(s=>{
+        const lines=s.lines||[];
+        return lines.map(l=>[
+          s.date||'', s.id||'', s.customer||'', l.name||'', '', '', l.qty||0, l.price||0,
+          s.discount||0, s.tax||0, l.sub||0, (l.buy||0)*(l.qty||0), (l.sub||0)-((l.buy||0)*(l.qty||0)),
+          'Completed', s.pay||'cash'
+        ]);
+      }).flat();
+      setRawDataset(headers, rows, f.name);
+      toast(`تم استيراد ${rows.length} سطر من ERP`);
+    }catch(err){ toast('ملف غير صالح'); }
+  };
+  r.readAsText(f);
+  e.target.value='';
+}
+/* ==================== CLOUD AI (Optional) (Part 21) ==================== */
+async function askCloudAI(){
+  const q=((document.getElementById('gdAiQuestion')||{}).value||'').trim();
+  const el=document.getElementById('gdAiAnswer'); if(!el) return;
+  if(!q){ el.innerHTML='<span style="color:var(--muted)">اكتب سؤالاً.</span>'; return; }
+  if(!S.ai || !S.ai.key){ el.innerHTML='<span class="c-yellow">أضف API Key من الإعدادات أولاً.</span>'; return; }
+  const m=S.dataset.metrics||{}; const ch=S.dataset.charts||{};
+  const ctx=`Revenue=${m.revenue}, Profit=${m.profit}, Rows=${m.rowsCount}, Type=${S.dataset.type}, TopCategory=${(ch.byCategory||[])[0]?.name||'-'}, TopProduct=${(ch.topProducts||[])[0]?.name||'-'}`;
+  el.innerHTML='جاري التحليل...';
+  try{
+    let answer='';
+    if(S.ai.prov==='gemini'){
+      const url=`https://generativelanguage.googleapis.com/v1beta/models/${S.ai.model||'gemini-1.5-flash'}:generateContent?key=${S.ai.key}`;
+      const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`You are a business analyst. Data: ${ctx}. Question: ${q}`}]}]})});
+      const d=await res.json();
+      answer=d?.candidates?.[0]?.content?.parts?.[0]?.text||'لا يوجد رد';
+    } else {
+      const res=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.ai.key},body:JSON.stringify({model:S.ai.model||'gpt-4o-mini',messages:[{role:'system',content:'You are a business data analyst.'},{role:'user',content:`Data: ${ctx}. Question: ${q}`}]})});
+      const d=await res.json();
+      answer=d?.choices?.[0]?.message?.content||'لا يوجد رد';
+    }
+    el.textContent=answer;
+  }catch(err){ el.innerHTML='<span class="c-red">فشل الاتصال بالـ AI — تحقق من الإنترنت والمفتاح.</span>'; }
+}
+/* END PART 21 */
+/* ==================== EXPORT ENGINE (Part 22) ==================== */
+function downloadBlob(blob, filename){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+}
+function exportCleanCSV(){
+  if(!(S.dataset.cleanRows||[]).length){ toast('لا توجد بيانات'); return; }
+  const hdr=S.dataset.headers||[], rows=S.dataset.cleanRows||[];
+  const esc=v=>{ const s=String(v==null?'':v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  let csv=hdr.map(esc).join(',')+'\n';
+  rows.forEach(r=>{ csv+=hdr.map((_,i)=>esc(r[i])).join(',')+'\n'; });
+  downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}), 'WASSIM3D_clean_'+nowDate()+'.csv');
+  logAudit('Export CSV'); toast('تم تصدير CSV نظيف');
+}
+function exportExcel(){
+  if(!(S.dataset.cleanRows||[]).length){ toast('لا توجد بيانات'); return; }
+  const hdr=S.dataset.headers||[], rows=S.dataset.cleanRows||[];
+  let html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px;font-family:Tahoma}</style></head><body><table>';
+  html+='<tr>'+hdr.map(h=>`<th style="background:#0b1e4d;color:#fff">${String(h||'').replace(/</g,'&lt;')}</th>`).join('')+'</tr>';
+  rows.forEach(r=>{ html+='<tr>'+hdr.map((_,i)=>`<td>${r[i]==null?'':String(r[i]).replace(/</g,'&lt;')}</td>`).join('')+'</tr>'; });
+  html+='</table></body></html>';
+  downloadBlob(new Blob([html],{type:'application/vnd.ms-excel;charset=utf-8'}), 'WASSIM3D_data_'+nowDate()+'.xls');
+  logAudit('Export Excel'); toast('تم تصدير Excel');
+}
+function exportBackupJSON(){
+  const clone=JSON.parse(JSON.stringify(S)); clone.currentUser=null;
+  downloadBlob(new Blob([JSON.stringify(clone,null,2)],{type:'application/json'}), 'WASSIM3D_backup_'+nowDate()+'.json');
+  toast('تم تصدير النسخة الاحتياطية');
+}
+function importBackupJSON(e){
+  const f=e.target.files?.[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ S=Object.assign(S,JSON.parse(r.result)); saveAll(); applyLang(); applyTheme(); renderAll(); toast('تم الاستيراد'); }catch(err){ toast('ملف غير صالح'); } };
+  r.readAsText(f); e.target.value='';
+}
+function _buildReportHTML(title){
+  const m=S.dataset.metrics||{}, q=S.dataset.quality||{}, ch=S.dataset.charts||{};
+  const topRows=(ch.topProducts||[]).slice(0,5).map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${num(p.value)}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>';
+  const catRows=(ch.byCategory||[]).slice(0,5).map((c,i)=>`<tr><td>${i+1}</td><td>${c.name}</td><td>${num(c.value)}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>';
+  return `<div style="color:#000;background:#fff;padding:16px;font-family:Tahoma">
+    <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0072ff;padding-bottom:8px;margin-bottom:12px">
+      <div><h2 style="margin:0;color:#0072ff">WASSIM 3D Data Analyzer</h2><div style="font-size:11px">${title} — ${nowDate()}</div></div>
+      <div style="text-align:left;font-size:11px">${S.settings.company||''}<br>Developed by Wassim Habib Shnata</div>
+    </div>
+    <h3 style="margin:8px 0">الملخص التنفيذي</h3>
+    <table style="width:100%;border-collapse:collapse;color:#000;font-size:12px">
+      <tr><td style="border:1px solid #ddd;padding:6px"><b>نوع البيانات</b></td><td style="border:1px solid #ddd;padding:6px">${S.dataset.type||'-'}</td></tr>
+      <tr><td style="border:1px solid #ddd;padding:6px"><b>عدد الصفوف</b></td><td style="border:1px solid #ddd;padding:6px">${num(m.rowsCount||0)}</td></tr>
+      <tr><td style="border:1px solid #ddd;padding:6px"><b>الإيراد الكلي</b></td><td style="border:1px solid #ddd;padding:6px">${money(m.revenue||0)}</td></tr>
+      <tr><td style="border:1px solid #ddd;padding:6px"><b>الربح</b></td><td style="border:1px solid #ddd;padding:6px">${money(m.profit||0)}</td></tr>
+      <tr><td style="border:1px solid #ddd;padding:6px"><b>عدد العملاء</b></td><td style="border:1px solid #ddd;padding:6px">${num(m.customers||0)}</td></tr>
+      <tr><td style="border:1px solid #ddd;padding:6px"><b>جودة البيانات</b></td><td style="border:1px solid #ddd;padding:6px">${q.score||0}%</td></tr>
+    </table>
+    <h3 style="margin:12px 0 6px">أفضل المنتجات</h3>
+    <table style="width:100%;border-collapse:collapse;color:#000;font-size:12px"><tr style="background:#eee"><th style="border:1px solid #ddd;padding:6px">#</th><th style="border:1px solid #ddd;padding:6px">المنتج</th><th style="border:1px solid #ddd;padding:6px">القيمة</th></tr>${topRows}</table>
+    <h3 style="margin:12px 0 6px">أكبر الفئات</h3>
+    <table style="width:100%;border-collapse:collapse;color:#000;font-size:12px"><tr style="background:#eee"><th style="border:1px solid #ddd;padding:6px">#</th><th style="border:1px solid #ddd;padding:6px">الفئة</th><th style="border:1px solid #ddd;padding:6px">القيمة</th></tr>${catRows}</table>
+    <div style="text-align:center;font-size:10px;margin-top:16px;color:#666">WASSIM 3D Data Analyzer — GEN 5 © 2026 — Wassim Habib Shnata</div>
+  </div>`;
+}
+function exportPDFReport(){
+  if(!(S.dataset.cleanRows||[]).length){ toast('لا توجد بيانات'); return; }
+  const w=document.getElementById('printModal'); if(!w) return;
+  document.getElementById('printContent').innerHTML=_buildReportHTML('تقرير الإدارة');
+  w.classList.add('show'); logAudit('PDF report');
+}
+function exportExecutiveSummaryPDF(){ exportPDFReport(); }
+function exportDashPNG(){
+  let n=0;
+  ['chartRevenueTrend','chartMonthCmp','chartExtra'].forEach(id=>{
+    const c=document.getElementById(id);
+    if(c && c.width>0){
+      try{ const url=c.toDataURL('image/png'); const a=document.createElement('a'); a.href=url; a.download='WASSIM3D_'+id+'_'+nowDate()+'.png'; a.click(); n++; }catch(e){}
+    }
+  });
+  if(n) toast('تم تصدير '+n+' صورة PNG'); else toast('لا توجد رسوم');
+}
+function togglePresentation(){
+  S.settings.presMode=S.settings.presMode?0:1;
+  document.body.style.zoom=S.settings.presMode?'1.12':'1';
+  saveAll(); toast(S.settings.presMode?'وضع العرض مفعل':'وضع العرض معطل');
+}
+/* ==================== HELP TEXTS (Part 24) ==================== */
+function renderHelpStaticTexts(){
+  const lang=S.settings.lang||'ar';
+  const guide=document.getElementById('helpGuide');
+  if(guide){
+    guide.innerHTML = lang==='ar'
+      ? '<b>1)</b> من تبويب <b>البداية</b>: ارفع ملفات CSV/XLSX.<br><b>2)</b> راجع <b>مطابقة الأعمدة</b> وعدّلها إن لزم.<br><b>3)</b> اضغط <b>تنظيف تلقائي</b>.<br><b>4)</b> انتقل إلى <b>لوحة القيادة</b> لمشاهدة المؤشرات.<br><b>5)</b> من <b>لوحة التنبؤ</b> استعرض 3 سيناريوهات.<br><b>6)</b> استخدم <b>الأرشفة الذكية</b> لحفظ الجلسات.<br><b>7)</b> من <b>الإرشاد الذكي</b> ولّد رؤى وتوصيات.<br><b>8)</b> صدّر CSV / Excel / PDF / PNG / PPTX.'
+      : '<b>1)</b> From <b>Start</b>: upload CSV/XLSX.<br><b>2)</b> Review <b>Column Mapping</b>.<br><b>3)</b> Click <b>Auto Clean</b>.<br><b>4)</b> Open <b>Dashboard</b>.<br><b>5)</b> Use <b>Forecast</b> for 3 scenarios.<br><b>6)</b> Use <b>Smart Archive</b> to save sessions.<br><b>7)</b> Use <b>Smart Guidance</b> for insights.<br><b>8)</b> Export CSV / Excel / PDF / PNG / PPTX.';
+  }
+  const sb=document.getElementById('helpSupabase');
+  if(sb){
+    sb.innerHTML = lang==='ar'
+      ? '<b>خطوات Supabase المجاني:</b><br>1) <a href="https://supabase.com" target="_blank">supabase.com</a> — New Project.<br>2) Settings → API → انسخ Project URL و anon public key.<br>3) الصقهما في حقول المزامنة السحابية.<br>4) SQL Editor — نفّذ:<br><code style="display:block;background:#000;padding:8px;border-radius:8px;font-size:10px;direction:ltr;text-align:left">create table if not exists da_sessions(id uuid primary key default gen_random_uuid(),user_id text,name text,data jsonb,created_at timestamptz default now());</code>5) اضغط اختبار الاتصال ثم مزامنة الآن.'
+      : '<b>Free Supabase setup:</b><br>1) <a href="https://supabase.com" target="_blank">supabase.com</a> — New Project.<br>2) Settings → API → copy Project URL + anon key.<br>3) Paste into Cloud Sync fields.<br>4) SQL Editor — run:<br><code style="display:block;background:#000;padding:8px;border-radius:8px;font-size:10px;direction:ltr;text-align:left">create table if not exists da_sessions(id uuid primary key default gen_random_uuid(),user_id text,name text,data jsonb,created_at timestamptz default now());</code>5) Test Connection → Sync Now.';
+  }
+}
+
+/* ==================== DEMO DATA GENERATOR (Part 24) ==================== */
+function _genDemoRows(type){
+  const rows=[];
+  if(type==='sales'){
+    const cust=['شركة النور','أحمد علي','مؤسسة الأمل','سارة حسن','محمد خالد','ليلى إبراهيم'];
+    const prod=['لابتوب HP','ماوس لاسلكي','شاشة 24 بوصة','طابعة ليزر','كيبورد ميكانيكي','سماعات بلوتوث'];
+    const cat=['إلكترونيات','إكسسوارات','شاشات','مكتبية','إكسسوارات','صوتيات'];
+    const ch=['موقع','تطبيق','متجر','هاتف'];
+    const st=['Completed','Completed','Processing','Shipped','Completed'];
+    for(let i=0;i<80;i++){
+      const dt=new Date(2025,9,1+(i%90)).toISOString().slice(0,10);
+      const qty=1+(i%5), price=200000+(i%10)*80000;
+      const disc=(i%7===0)?Math.round(price*0.1*qty):0;
+      const amt=qty*price-disc, cost=Math.round(amt*0.6);
+      rows.push([dt,'ORD'+(1000+i),cust[i%cust.length],prod[i%prod.length],cat[i%cat.length],ch[i%ch.length],qty,price,disc,0,amt,cost,amt-cost,st[i%st.length],i%2?'cash':'card']);
+    }
+  } else if(type==='purchases'){
+    const sup=['مورد عام','شركة التقنية','مؤسسة الإمداد','المورد الذهبي'];
+    const prod=['لابتوب HP','ماوس لاسلكي','شاشة 24 بوصة','طابعة ليزر','كيبورد ميكانيكي'];
+    for(let i=0;i<60;i++){
+      const dt=new Date(2025,9,1+(i%90)).toISOString().slice(0,10);
+      const qty=5+(i%10), price=150000+(i%6)*60000;
+      rows.push([dt,'PO'+(2000+i),sup[i%sup.length],prod[i%prod.length],'إلكترونيات',qty,price,0,qty*price,'المخزون الرئيسي','Completed']);
+    }
+  } else if(type==='inventory'){
+    const prod=['لابتوب HP','ماوس لاسلكي','شاشة 24 بوصة','طابعة ليزر','كيبورد ميكانيكي','سماعات','حافظة','شاحن'];
+    const cat=['إلكترونيات','إكسسوارات','شاشات','مكتبية','إكسسوارات','صوتيات','إكسسوارات','إكسسوارات'];
+    for(let i=0;i<prod.length;i++){
+      const qty=10+(i*7)%50;
+      rows.push(['SKU'+String(i+1).padStart(3,'0'), prod[i], cat[i], 'المخزون الرئيسي', qty, 100000+i*50000, 200000+i*80000, 5+i, 'قطعة', '']);
+    }
+  } else {
+    for(let i=0;i<50;i++){
+      const dt=new Date(2025,9,1+(i%30)).toISOString().slice(0,10);
+      const debit=100000+(i%10)*50000;
+      const credit=i%3===0?debit:0;
+      rows.push([dt, 'ACC'+(i%10+1), 'حساب '+(i%10+1), debit, credit, debit-credit, 'الفرع الرئيسي', '', 'JV'+(1000+i), 'قيد يومية']);
+    }
+  }
+  return rows;
+}
+function loadDemoDataset(type){
+  const headers={
+    sales:['date','orderId','customer','product','category','channel','qty','price','discount','tax','amount','cost','profit','status','payment'],
+    purchases:['date','orderId','supplier','product','category','qty','price','tax','amount','warehouse','status'],
+    inventory:['code','name','category','warehouse','qty','cost','price','minStock','unit','batch'],
+    accounting:['date','accountCode','accountName','debit','credit','balance','branch','costCenter','ref','docType']
+  }[type];
+  if(!headers){ toast('نوع غير معروف'); return; }
+  const rows=_genDemoRows(type);
+  const dtSel=document.getElementById('dataType'); if(dtSel) dtSel.value=type;
+  setRawDataset(headers, rows, 'demo_'+type+'.csv');
+  runAutoClean();
+  renderStartUI();
+  renderAll();
+  toast('تم تحميل بيانات تجريبية: '+type);
+  // الانتقال التلقائي إلى لوحة القيادة بعد تحميل البيانات التجريبية
+setTimeout(function(){
+  var btn = document.querySelector('nav button[data-sec="dashboard"]');
+  if(btn && typeof go === 'function') go('dashboard', btn);
+}, 200);
+}
+function loadDemoTemplates(){ loadDemoDataset('sales'); }
+function downloadSampleCSV(type){
+  const headers={
+    sales:['date','orderId','customer','product','category','channel','qty','price','discount','tax','amount','cost','profit','status','payment'],
+    purchases:['date','orderId','supplier','product','category','qty','price','tax','amount','warehouse','status'],
+    inventory:['code','name','category','warehouse','qty','cost','price','minStock','unit','batch'],
+    accounting:['date','accountCode','accountName','debit','credit','balance','branch','costCenter','ref','docType']
+  }[type];
+  if(!headers){ toast('نوع غير معروف'); return; }
+  const csv='\ufeff'+headers.join(',')+'\n';
+  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}), 'template_'+type+'.csv');
+  toast('تم تحميل قالب CSV');
+}
+/* END PART 24 */
+/* ==================== SETTINGS, ENCRYPTION & SYNC (Part 25) ==================== */
+function fillSettingsUI(){
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v||''; };
+  set('setLang', S.settings.lang||'ar');
+  set('setTheme', S.settings.theme||'dark');
+  set('setCurrency', S.settings.cur||'SYP');
+  set('setCompany', S.settings.company||'');
+  set('setColorblind', String(S.settings.colorblind||0));
+  set('setPresMode', String(S.settings.presMode||0));
+  set('sbUrl', S.sync.url||'');
+  set('sbKey', S.sync.key||'');
+  set('aiProv', S.ai.prov||'openai');
+  set('aiKey', S.ai.key||'');
+  set('aiModel', S.ai.model||'gpt-4o-mini');
+}
+function saveGeneralSettings(){
+  S.settings.lang=(document.getElementById('setLang')||{}).value||'ar';
+  S.settings.theme=(document.getElementById('setTheme')||{}).value||'dark';
+  S.settings.cur=(document.getElementById('setCurrency')||{}).value||'SYP';
+  S.settings.company=(document.getElementById('setCompany')||{}).value||'';
+  S.settings.colorblind=Number((document.getElementById('setColorblind')||{}).value)||0;
+  S.settings.presMode=Number((document.getElementById('setPresMode')||{}).value)||0;
+  saveAll(); applyLang(); applyTheme(); renderAll();
+  logAudit('Save general settings'); toast('تم حفظ الإعدادات');
+}
+function resetAllData(){
+  if(!confirm('سيتم حذف كل البيانات والإعدادات! هل أنت متأكد؟')) return;
+  localStorage.removeItem(LS_KEY);
+  try{ if(db) db.close(); db=null; DB_READY=false; indexedDB.deleteDatabase(DB_NAME); }catch(e){}
+  location.reload();
+}
+/* ==================== ENCRYPTION (Simple Offline Cipher) ==================== */
+function _xorCipher(str, key){
+  let out='';
+  for(let i=0;i<str.length;i++) out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+  return out;
+}
+function enableEncryption(){
+  const pass=(document.getElementById('encPass')||{}).value||'';
+  if(pass.length<4){ toast('كلمة المرور قصيرة جداً (4 أحرف على الأقل)'); return; }
+  try{
+    S.settings.encPass = btoa(unescape(encodeURIComponent(pass)));
+    saveAll();
+    const raw = JSON.stringify(S);
+    const enc = btoa(unescape(encodeURIComponent(_xorCipher(raw, pass))));
+    localStorage.setItem(LS_KEY + '_enc', enc);
+    logAudit('Encryption enabled');
+    toast('تم تفعيل التشفير المحلي');
+  }catch(e){ toast('فشل التشفير'); }
+}
+function disableEncryption(){
+  localStorage.removeItem(LS_KEY + '_enc');
+  if(S.settings.encPass) delete S.settings.encPass;
+  saveAll(); toast('تم إلغاء التشفير');
+}
+/* ==================== CLOUD SYNC (Supabase REST) ==================== */
+function saveSyncSettings(){
+  S.sync.url=((document.getElementById('sbUrl')||{}).value||'').trim().replace(/\/$/,'');
+  S.sync.key=((document.getElementById('sbKey')||{}).value||'').trim();
+  saveAll(); toast('تم حفظ إعدادات المزامنة');
+}
+async function testSyncConnection(){
+  const st=document.getElementById('sbStatus');
+  if(!S.sync.url || !S.sync.key){ if(st) st.textContent='أدخل URL و Key أولاً'; return; }
+  if(st) st.textContent='جاري اختبار الاتصال...';
+  try{
+    const res=await fetch(S.sync.url+'/rest/v1/',{headers:{'apikey':S.sync.key,'Authorization':'Bearer '+S.sync.key}});
+    if(res.ok || res.status===200 || res.status===404){
+      S.sync.connected=true; saveAll();
+      if(st) st.innerHTML='<span class="c-green">✅ الاتصال ناجح</span>';
+      toast('تم الاتصال بـ Supabase');
+    } else {
+      if(st) st.innerHTML='<span class="c-red">فشل الاتصال ('+res.status+')</span>';
+    }
+  }catch(e){ if(st) st.innerHTML='<span class="c-red">تعذر الاتصال — تحقق من الإنترنت</span>'; }
+}
+async function syncNow(){
+  const st=document.getElementById('sbStatus');
+  if(!S.sync.url || !S.sync.key){ toast('أدخل إعدادات Supabase أولاً'); return; }
+  if(st) st.textContent='جاري المزامنة...';
+  try{
+    const payload={
+      id: uid(),
+      user_id: (S.currentUser&&S.currentUser.id)||'local',
+      name: 'WASSIM3D_Sync_'+nowDate(),
+      data: {archive:S.archive, snapshots:S.snapshots, settings:S.settings},
+      created_at: new Date().toISOString()
+    };
+    const res=await fetch(S.sync.url+'/rest/v1/da_sessions',{
+      method:'POST',
+      headers:{'apikey':S.sync.key,'Authorization':'Bearer '+S.sync.key,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body: JSON.stringify(payload)
+    });
+    if(res.ok){
+      S.sync.connected=true; saveAll();
+      if(st) st.innerHTML='<span class="c-green">✅ تمت المزامنة بنجاح</span>';
+      logAudit('Sync to Supabase');
+      toast('تمت المزامنة السحابية');
+    } else {
+      if(st) st.innerHTML='<span class="c-red">فشل المزامنة ('+res.status+') — تأكد من وجود جدول da_sessions</span>';
+    }
+  }catch(e){ if(st) st.innerHTML='<span class="c-red">فشل الاتصال</span>'; }
+}
+/* ==================== AI SETTINGS ==================== */
+function saveAI(){
+  S.ai.prov=(document.getElementById('aiProv')||{}).value||'openai';
+  S.ai.key=((document.getElementById('aiKey')||{}).value||'').trim();
+  S.ai.model=((document.getElementById('aiModel')||{}).value||'gpt-4o-mini').trim();
+  saveAll(); toast('تم حفظ إعدادات الذكاء الاصطناعي');
+}
+/* END PART 25 */
+/* ==================== ZIP WRITER & PPTX GENERATOR (Part 26) ==================== */
+function _crc32(buf){
+  let c=0xFFFFFFFF;
+  for(let i=0;i<buf.length;i++){ c^=buf[i]; for(let k=0;k<8;k++) c=(c>>>1)^((c&1)?0xEDB88320:0); }
+  return (c^0xFFFFFFFF)>>>0;
+}
+function buildZip(files){
+  const enc=new TextEncoder();
+  const chunks=[], central=[];
+  let offset=0;
+  files.forEach(f=>{
+    const nameBytes=enc.encode(f.name);
+    const dataBytes = f.data instanceof Uint8Array ? f.data : enc.encode(f.data);
+    const crc=_crc32(dataBytes);
+    const size=dataBytes.length;
+    const local=new Uint8Array(30+nameBytes.length);
+    const dv=new DataView(local.buffer);
+    dv.setUint32(0,0x04034b50,true); dv.setUint16(4,20,true); dv.setUint16(6,0x0800,true);
+    dv.setUint16(8,0,true); dv.setUint16(10,0,true); dv.setUint16(12,0,true);
+    dv.setUint32(14,crc,true); dv.setUint32(18,size,true); dv.setUint32(22,size,true);
+    dv.setUint16(26,nameBytes.length,true); dv.setUint16(28,0,true);
+    local.set(nameBytes,30);
+    chunks.push(local,dataBytes);
+    const cd=new Uint8Array(46+nameBytes.length);
+    const cdv=new DataView(cd.buffer);
+    cdv.setUint32(0,0x02014b50,true); cdv.setUint16(4,20,true); cdv.setUint16(6,20,true);
+    cdv.setUint16(8,0x0800,true); cdv.setUint16(10,0,true); cdv.setUint16(12,0,true); cdv.setUint16(14,0,true);
+    cdv.setUint32(16,crc,true); cdv.setUint32(20,size,true); cdv.setUint32(24,size,true);
+    cdv.setUint16(28,nameBytes.length,true); cdv.setUint16(30,0,true); cdv.setUint16(32,0,true);
+    cdv.setUint32(42,offset,true);
+    cd.set(nameBytes,46);
+    central.push(cd);
+    offset += local.length + dataBytes.length;
+  });
+  const cdStart=offset;
+  let cdSize=0; central.forEach(c=>cdSize+=c.length);
+  const eocd=new Uint8Array(22);
+  const edv=new DataView(eocd.buffer);
+  edv.setUint32(0,0x06054b50,true); edv.setUint16(8,files.length,true); edv.setUint16(10,files.length,true);
+  edv.setUint32(12,cdSize,true); edv.setUint32(16,cdStart,true);
+  return new Blob([...chunks,...central,eocd],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
+}
+function _escXml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function _slideXml(title, lines){
+  const body = (lines||[]).map(l=>`<a:p><a:r><a:rPr lang="ar-SA" sz="1800"><a:solidFill><a:srgbClr val="EAF4FF"/></a:solidFill><a:latin typeface="Arial"/></a:rPr><a:t>${_escXml(l)}</a:t></a:r></a:p>`).join('');
+  return `<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="081024"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="500000" y="400000"/><a:ext cx="8200000" cy="900000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="ar-SA" sz="3000" b="1"><a:solidFill><a:srgbClr val="00F2FE"/></a:solidFill><a:latin typeface="Arial"/></a:rPr><a:t>${_escXml(title)}</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="500000" y="1500000"/><a:ext cx="8200000" cy="4700000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${body}<a:p><a:r><a:rPr lang="ar-SA" sz="1000"><a:solidFill><a:srgbClr val="8FB3D9"/></a:solidFill><a:latin typeface="Arial"/></a:rPr><a:t>WASSIM 3D Data Analyzer — Developed by Wassim Habib Shnata</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>`;
+}
+function exportPPTX(){
+  if(!(S.dataset.cleanRows||[]).length){ toast('ارفع بيانات أولاً'); return; }
+  const m=S.dataset.metrics||{}, q=S.dataset.quality||{}, ch=S.dataset.charts||{};
+  const fc=runForecastCore();
+  const slides=[
+    _slideXml('WASSIM 3D Data Analyzer — GEN 5', [
+      'تقرير تحليلي تلقائي',
+      'التاريخ: '+nowDate(),
+      'نوع البيانات: '+(S.dataset.type||'-')+' | عدد الصفوف: '+num(m.rowsCount||0),
+      'الإيراد: '+money(m.revenue||0)+' | الربح: '+money(m.profit||0),
+      'جودة البيانات: '+(q.score||0)+'%',
+      'Developed by Wassim Habib Shnata — وسيم حبيب شناتا'
+    ]),
+    _slideXml('الملخص التنفيذي', [
+      'إجمالي الإيراد: '+money(m.revenue||0),
+      'إجمالي الربح: '+money(m.profit||0)+' (هامش '+((m.profit/Math.max(1,m.revenue))*100).toFixed(1)+'%)',
+      'عدد العملاء/الموردين: '+num(m.customers||0),
+      'جودة البيانات: '+(q.score||0)+'% (مفقود: '+num(q.missing||0)+' — تكرار: '+num(q.dup||0)+')',
+      'أفضل فئة: '+((ch.byCategory||[])[0]?.name||'-'),
+      'أفضل قناة: '+((ch.byChannel||[])[0]?.name||'-')
+    ]),
+    _slideXml('أفضل المنتجات والتنبؤ', [
+      'أفضل المنتجات:',
+      ...(ch.topProducts||[]).slice(0,5).map((p,i)=>`   ${i+1}. ${p.name} — ${money(p.value)}`),
+      'التنبؤ (3 سيناريوهات):',
+      '   متحفظ: '+money(fc.pess.reduce((a,b)=>a+b,0)),
+      '   أساسي: '+money(fc.base.reduce((a,b)=>a+b,0)),
+      '   متفائل: '+money(fc.opt.reduce((a,b)=>a+b,0))
+    ]),
+    _slideXml('التوصيات والخلاصة', [
+      (q.score||0)<80 ? '• تحسين جودة البيانات (تنظيف/إزالة التكرار)' : '• جودة البيانات جيدة ومقبولة',
+      (m.profit||0)>0 ? '• الحفاظ على هامش الربح الحالي مع مراقبة التكاليف' : '• مراجعة هيكل التكاليف لتحسين الربحية',
+      '• التركيز على أعلى فئة/منتج لتوسيع الحصة السوقية',
+      '• متابعة النواقص وإعادة الطلب استباقياً (للمخزون)',
+      'تم التوليد آلياً بواسطة WASSIM 3D Data Analyzer — GEN 5'
+    ])
+  ];
+  const files=[];
+  files.push({name:'[Content_Types].xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${slides.map((_,i)=>`<Override PartName="/ppt/slides/slide${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('')}</Types>`});
+  files.push({name:'_rels/.rels', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>`});
+  const sldRels = slides.map((_,i)=>`<Relationship Id="rId${i+2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i+1}.xml"/>`).join('');
+  files.push({name:'ppt/presentation.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${slides.map((_,i)=>`<p:sldId id="${256+i}" r:id="rId${i+2}"/>`).join('')}</p:sldIdLst><p:sldSz cx="9144000" cy="6858000" type="screen4x3"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`});
+  files.push({name:'ppt/_rels/presentation.xml.rels', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>${sldRels}</Relationships>`});
+  files.push({name:'ppt/slideMasters/slideMaster1.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>`});
+  files.push({name:'ppt/slideMasters/_rels/slideMaster1.xml.rels', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/></Relationships>`});
+  files.push({name:'ppt/slideLayouts/slideLayout1.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1"><p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`});
+  files.push({name:'ppt/slideLayouts/_rels/slideLayout1.xml.rels', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>`});
+  files.push({name:'ppt/theme/theme1.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="WASSIM3D"><a:themeElements><a:clrScheme name="WASSIM"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="081024"/></a:dk2><a:lt2><a:srgbClr val="EAF4FF"/></a:lt2><a:accent1><a:srgbClr val="00F2FE"/></a:accent1><a:accent2><a:srgbClr val="A855F7"/></a:accent2><a:accent3><a:srgbClr val="00FF88"/></a:accent3><a:accent4><a:srgbClr val="FACC15"/></a:accent4><a:accent5><a:srgbClr val="FF2A85"/></a:accent5><a:accent6><a:srgbClr val="3B82F6"/></a:accent6><a:hlink><a:srgbClr val="00F2FE"/></a:hlink><a:folHlink><a:srgbClr val="A855F7"/></a:folHlink></a:clrScheme><a:fontScheme name="Arial"><a:majorFont><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Arial"/></a:majorFont><a:minorFont><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Arial"/></a:minorFont></a:fontScheme><a:fmtScheme name="W"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`});
+  slides.forEach((xml,i)=>{
+    files.push({name:`ppt/slides/slide${i+1}.xml`, data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+xml});
+    files.push({name:`ppt/slides/_rels/slide${i+1}.xml.rels`, data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>`});
+  });
+  const blob=buildZip(files);
+  downloadBlob(blob, 'WASSIM3D_Presentation_'+nowDate()+'.pptx');
+  logAudit('Export PPTX'); toast('تم توليد عرض PowerPoint بنجاح');
+}
+/* END PART 26 */
+/* ==================== FINAL WIRING & INIT (Part 27) ==================== */
+function go(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const sec=document.getElementById(id); if(sec) sec.classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const pt=document.getElementById('pageTitle');
+  if(pt){
+    let label=id;
+    if(btn){
+      const sp=btn.querySelector('[data-i18n]');
+      const key=sp ? sp.getAttribute('data-i18n') : (btn.getAttribute('data-i18n')||'');
+      if(key) label=t(key);
+    }
+    pt.innerHTML=`${label} <small>WASSIM 3D Data Analyzer — GEN 5</small>`;
+  }
+  toggleSide(false);
+  renderSection(id);
+}
+function renderRecentOrders(rows){
+  const el=document.getElementById('recentOrdersTbl'); if(!el) return;
+  const lang=S.settings.lang||'ar';
+  const hDate=lang==='ar'?'التاريخ':'Date';
+  const hCust=lang==='ar'?'العميل':'Customer';
+  const hAmt=lang==='ar'?'المبلغ':'Amount';
+  const hStat=lang==='ar'?'الحالة':'Status';
+  const badge=(s)=>{ const st=String(s||'').toLowerCase(); if(st.includes('complete')||st.includes('done')) return '<span class="tag ok">Completed</span>'; if(st.includes('process')) return '<span class="tag warn">Processing</span>'; if(st.includes('ship')) return '<span class="tag ok">Shipped</span>'; return `<span class="tag">${s||'-'}</span>`; };
+  el.innerHTML=`<tr><th>#</th><th>${hDate}</th><th>${hCust}</th><th>${hAmt}</th><th>${hStat}</th></tr>`+
+    (rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.date||'-'}</td><td>${r.customer||'-'}</td><td>${money(r.amount||0)}</td><td>${badge(r.status)}</td></tr>`).join(''):`<tr><td colspan="5" style="color:var(--muted)">—</td></tr>`);
+}
+function renderSection(id){
+  if(id==='start'){
+    renderMappingTemplates();
+    if(S.dataset && (S.dataset.cleanRows||[]).length) renderStartUI();
+    else ['mappingCard','qualityCard','previewCard','profileCard','cleanLogCard'].forEach(cid=>{ const el=document.getElementById(cid); if(el) el.style.display='none'; });
+  } else if(id==='dashboard'){
+    if(S.dataset && (S.dataset.cleanRows||[]).length){ recomputeMetrics(); fillDashFilters(); renderDashboard(); }
+  } else if(id==='forecast'){
+    renderForecast();
+  } else if(id==='archive'){
+    renderArchiveSessions(); renderArchiveSnapshots(); fillArchiveSelects();
+  } else if(id==='guide'){
+    renderAskSuggestions();
+    if(S.dataset && (S.dataset.cleanRows||[]).length) runSmartInsights();
+  } else if(id==='settings'){
+    fillSettingsUI(); renderUsers(); renderAudit();
+  } else if(id==='help'){
+    renderHelpStaticTexts();
+  }
+}
+function renderAll(){
+  fillLoginUsers();
+  renderMappingTemplates();
+  renderUsers();
+  renderAudit();
+  fillSettingsUI();
+  renderHelpStaticTexts();
+  renderArchiveSessions();
+  renderArchiveSnapshots();
+  fillArchiveSelects();
+  renderAskSuggestions();
+  if(S.dataset && (S.dataset.cleanRows||[]).length){
+    recomputeMetrics();
+    renderStartUI();
+    fillDashFilters();
+    renderDashboard();
+    renderForecast();
+  }
+}
+function setupDragDrop(){
+  const dz=document.getElementById('dropZone'); if(!dz) return;
+  dz.addEventListener('dragover', e=>{ e.preventDefault(); dz.style.borderColor='var(--cyan)'; });
+  dz.addEventListener('dragleave', e=>{ e.preventDefault(); dz.style.borderColor='var(--border)'; });
+  dz.addEventListener('drop', e=>{
+    e.preventDefault(); dz.style.borderColor='var(--border)';
+    const files=e.dataTransfer && e.dataTransfer.files;
+    if(files && files.length) handleFiles({target:{files}});
+  });
+}
+let _resizeTimer=null;
+window.addEventListener('resize', ()=>{
+  clearTimeout(_resizeTimer);
+  _resizeTimer=setTimeout(()=>{
+    const dash=document.getElementById('dashboard');
+    if(dash && dash.classList.contains('active')) renderDashboard();
+    const fc=document.getElementById('forecast');
+    if(fc && fc.classList.contains('active')) renderForecast();
+  }, 220);
+});
+
+/* ==================== BOOT ==================== */
+(async function boot(){
+  try{ await openDB(); await idbLoad(); }catch(e){}
+  applyTheme();
+  applyLang();
+  setupDragDrop();
+  renderAll();
+  renderSection('start');
+  const pt=document.getElementById('pageTitle');
+  if(pt) pt.innerHTML=`${t('nav_start')} <small>WASSIM 3D Data Analyzer — GEN 5</small>`;
+  const sp=document.getElementById('splashScreen');
+  const lg=document.getElementById('loginScreen');
+  setTimeout(()=>{
+    if(sp) sp.style.display='none';
+    if(lg) lg.style.display='flex';
+  }, 1600);
+})();
+/* END PART 27 */
+</script>
+</body>
+</html>
